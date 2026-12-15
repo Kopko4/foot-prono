@@ -32,6 +32,7 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 .classico{padding:5px 9px;border-radius:999px;font-weight:950;letter-spacing:.12em;color:#1a1200;background:linear-gradient(90deg,#ffe14d,#ffb300,#ffe14d);background-size:200% 100%;box-shadow:0 0 14px #ffd00099,0 0 2px #fff;animation:bolt 1.6s linear infinite,flash 2.4s ease-in-out infinite}
 .match-classico{border-color:#ffd000;box-shadow:0 0 0 1px #ffd00066,0 0 28px #ffb30033}
 @keyframes bolt{to{background-position:-200% 0}}@keyframes flash{0%,86%,100%{filter:brightness(1)}88%{filter:brightness(1.9)}90%{filter:brightness(1)}92%{filter:brightness(1.6)}}
+.field[hidden],#authNote[hidden]{display:none!important}.auth-tabs{display:flex;gap:6px;margin-bottom:14px;background:#0b1220;padding:4px;border-radius:12px}.auth-tab{flex:1;border:0;background:transparent;color:var(--muted);padding:9px;border-radius:9px;font-weight:850}.auth-tab.active{background:var(--green);color:#101727}
 @media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:38px}.match-grid,.two-col{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:20px}}
 </style>
 </head>
@@ -60,7 +61,7 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 </section>
 <section id="profileView" hidden>
  <div class="section-head"><div><h2>Mon profil</h2><div class="sub">Tes statistiques et ton identité de joueur.</div></div></div>
- <div class="panel profile-box"><div><div class="eyebrow">Joueur actif</div><div class="profile-name" id="profileName">—</div><div class="muted" id="profileSince">Profil enregistré sur cet appareil</div></div><div class="profile-actions"><button class="secondary" id="renameBtn">Changer de pseudo</button><button class="secondary" id="switchBtn">Actualiser</button></div></div>
+ <div class="panel profile-box"><div><div class="eyebrow">Joueur actif</div><div class="profile-name" id="profileName">—</div><div class="muted" id="profileSince">Connecte-toi pour jouer</div></div><div class="profile-actions"><button class="secondary" id="renameBtn">Changer de pseudo</button><button class="secondary" id="switchBtn">Actualiser</button><button class="secondary" id="logoutBtn">Se déconnecter</button></div></div>
  <div class="stats"><div class="stat"><b id="profilePoints">0</b><span>POINTS TOTAUX</span></div><div class="stat"><b id="profileCorrect">0</b><span>PRONOSTICS RÉUSSIS</span></div><div class="stat"><b id="profileCount">0</b><span>PRONOSTICS ENREGISTRÉS</span></div></div>
  <div class="info"><strong>Barème des points</strong><p>Score exact : 5 points au total. Bon vainqueur ou bon résultat (victoire/nul/défaite) : 3 points. Sinon : 0 point. Un score exact ne rapporte pas 5 + 3 : il rapporte 5 points au total.</p></div>
 </section>
@@ -89,6 +90,16 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
  <h3 id="predictionTitle">Ton pronostic</h3><p id="predictionSubtitle">Choisis un score.</p>
  <div class="score-row"><label class="score-control"><span id="homeLabel">Équipe A</span><input id="homeScore" type="number" min="0" max="99" value="1"></label><strong>–</strong><label class="score-control"><span id="awayLabel">Équipe B</span><input id="awayScore" type="number" min="0" max="99" value="0"></label></div>
  <div class="modal-actions"><button class="secondary" id="predictionCancel">Annuler</button><button class="primary" id="predictionSave">Enregistrer</button></div>
+</div></div>
+<div class="backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal">
+ <div class="auth-tabs"><button type="button" class="auth-tab active" data-mode="login">Se connecter</button><button type="button" class="auth-tab" data-mode="signup">Créer un compte</button></div>
+ <h3 id="authTitle">Se connecter</h3><p id="authSub">Avec ton pseudo ou ton email, et ton mot de passe.</p>
+ <div class="field" id="fIdent"><label for="authIdent">PSEUDO OU EMAIL</label><input id="authIdent" autocomplete="username" placeholder="Ex. : Champion75"></div>
+ <div class="field" id="fPseudo" hidden><label for="authPseudo">PSEUDO</label><input id="authPseudo" maxlength="18" autocomplete="nickname" placeholder="Ex. : Champion75"></div>
+ <div class="field" id="fEmail" hidden><label for="authEmail">EMAIL (FACULTATIF)</label><input id="authEmail" type="email" autocomplete="email" placeholder="Pour te connecter aussi avec ton email"></div>
+ <div class="field"><label for="authPass">MOT DE PASSE</label><input id="authPass" type="password" autocomplete="current-password" placeholder="6 caractères minimum"></div>
+ <p class="muted" id="authNote" hidden>Note bien ton mot de passe : il ne peut pas encore être récupéré en cas d'oubli.</p>
+ <div class="modal-actions"><button class="secondary" id="authCancel">Annuler</button><button class="primary" id="authSubmit">Se connecter</button></div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -185,7 +196,7 @@ function renderMatches(){
     grid.appendChild(card);
   });
 }
-function openPrediction(m){ if(!player){openPlayerModal("initial");return;} if(!canPredict(m)){showToast("Les pronostics sont fermés pour cette rencontre.");return;} selectedMatch=m; const old=predictionFor(m.id); $("predictionSubtitle").textContent=`${m.home_team} contre ${m.away_team} — début : ${formatDate(m.starts_at)}`; $("homeLabel").textContent=m.home_team; $("awayLabel").textContent=m.away_team; $("homeScore").value=old?.prediction_home??1; $("awayScore").value=old?.prediction_away??0; $("predictionModal").classList.add("open"); }
+function openPrediction(m){ if(!currentUser){openAuth("signup");showToast("Crée un compte pour pronostiquer.");return;} if(!player){openPlayerModal("initial");return;} if(!canPredict(m)){showToast("Les pronostics sont fermés pour cette rencontre.");return;} selectedMatch=m; const old=predictionFor(m.id); $("predictionSubtitle").textContent=`${m.home_team} contre ${m.away_team} — début : ${formatDate(m.starts_at)}`; $("homeLabel").textContent=m.home_team; $("awayLabel").textContent=m.away_team; $("homeScore").value=old?.prediction_home??1; $("awayScore").value=old?.prediction_away??0; $("predictionModal").classList.add("open"); }
 async function savePrediction(){
   if(!selectedMatch||!player)return; const h=Number($("homeScore").value),a=Number($("awayScore").value);
   if(!Number.isInteger(h)||!Number.isInteger(a)||h<0||a<0||h>99||a>99){showToast("Entre deux scores entiers entre 0 et 99.");return;}
@@ -204,7 +215,7 @@ function renderStats(){
   const s=playerStats(); const rank=leaderboardData.findIndex(x=>x.id===currentUser?.id)+1;
   $("statPoints").textContent=s.points;$("statPredictions").textContent=s.count;$("statRank").textContent=rank>0?`#${rank}`:"—";
   $("profilePoints").textContent=s.points;$("profileCorrect").textContent=s.correct;$("profileCount").textContent=s.count;
-  $("profileName").textContent=player?.nickname||"Aucun joueur";$("profileSince").textContent=player?`Joueur depuis le ${new Date(player.created_at).toLocaleDateString("fr-FR")}`:"Crée un pseudo pour commencer.";
+  $("profileName").textContent=player?.nickname||"Aucun joueur";$("profileSince").textContent=player?`Joueur depuis le ${new Date(player.created_at).toLocaleDateString("fr-FR")}`:(currentUser?"Choisis ton pseudo pour commencer.":"Connecte-toi ou crée un compte pour jouer.");
 }
 function renderRanking(){
   const body=$("rankingBody");body.innerHTML="";
@@ -222,30 +233,85 @@ function renderHistory(){
     div.innerHTML=`<div><strong>${escapeHtml(m.home_team)} – ${escapeHtml(m.away_team)}</strong><div class="muted">Ton pronostic : ${pred.prediction_home} – ${pred.prediction_away} · ${escapeHtml(result)}</div></div><div class="points">${done?`+${pts} pt${pts>1?"s":""}`:"En attente"}</div>`;box.appendChild(div);
   });
 }
-function renderAll(){renderPlayerSelect();renderMatches();renderStats();renderRanking();renderHistory();}
+function renderAll(){renderAuthUi();renderPlayerSelect();renderMatches();renderStats();renderRanking();renderHistory();}
 function switchTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));["matches","profile","ranking","history"].forEach(v=>$(v+"View").hidden=v!==tab);}
 async function refreshLeaderboard(){const {data,error}=await db.from("leaderboard").select("id,nickname,total_points,total_predictions").order("total_points",{ascending:false}).order("nickname");if(error)throw error;leaderboardData=data||[];renderStats();renderRanking();}
 async function loadData(){
   const [m,p]=await Promise.all([
     db.from("matches").select("id,sport,competition,home_team,away_team,home_crest,away_crest,starts_at,status,result_home,result_away").order("starts_at",{ascending:true}),
-    db.from("predictions").select("id,player_id,match_id,prediction_home,prediction_away,created_at").eq("player_id",currentUser.id)
+    currentUser?db.from("predictions").select("id,player_id,match_id,prediction_home,prediction_away,created_at").eq("player_id",currentUser.id):Promise.resolve({data:[],error:null})
   ]);
   if(m.error)throw m.error;if(p.error)throw p.error;matches=m.data||[];predictions=p.data||[];await refreshLeaderboard();renderAll();
+}
+let authMode="login";
+const AUTH_DOMAIN="joueurs.footprono.app";
+function renderAuthUi(){
+  $("newPlayerBtn").textContent=currentUser?(player?.nickname||"Mon pseudo"):"Se connecter";
+  $("logoutBtn").hidden=!currentUser; $("renameBtn").hidden=!currentUser;
+  $("playerSelect").hidden=!currentUser;
+}
+function openAuth(mode){
+  authMode=mode; document.querySelectorAll(".auth-tab").forEach(t=>t.classList.toggle("active",t.dataset.mode===mode));
+  const su=mode==="signup";
+  $("authTitle").textContent=su?"Créer un compte":"Se connecter";
+  $("authSub").textContent=su?"Choisis un pseudo et un mot de passe. Ton email est facultatif.":"Avec ton pseudo ou ton email, et ton mot de passe.";
+  $("fIdent").hidden=su; $("fPseudo").hidden=!su; $("fEmail").hidden=!su; $("authNote").hidden=!su;
+  $("authPass").autocomplete=su?"new-password":"current-password";
+  $("authSubmit").textContent=su?"Créer mon compte":"Se connecter";
+  $("authModal").classList.add("open"); (su?$("authPseudo"):$("authIdent")).focus();
+}
+async function doLogin(){
+  const ident=$("authIdent").value.trim(), pass=$("authPass").value;
+  if(!ident||!pass){showToast("Remplis ton pseudo (ou email) et ton mot de passe.");return;}
+  const {data:authEmail,error}=await db.rpc("login_email",{identifier:ident});
+  if(error)throw error;
+  if(!authEmail){showToast("Aucun compte avec ce pseudo ou cet email.");return;}
+  const res=await db.auth.signInWithPassword({email:authEmail,password:pass});
+  if(res.error){showToast("Mot de passe incorrect.");return;}
+  $("authModal").classList.remove("open"); $("authPass").value=""; await init(); showToast("Content de te revoir !");
+}
+async function doSignup(){
+  const nickname=$("authPseudo").value.trim().replace(/\s+/g," "), email=$("authEmail").value.trim().toLowerCase(), pass=$("authPass").value;
+  if(nickname.length<2||nickname.length>18){showToast("Choisis un pseudo de 2 à 18 caractères.");return;}
+  if(pass.length<6){showToast("Le mot de passe doit faire au moins 6 caractères.");return;}
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showToast("Cet email n'a pas l'air valide.");return;}
+  const taken=await db.from("players").select("id").ilike("nickname",nickname.replace(/[%_\\]/g,m=>"\\"+m)).limit(1);
+  if(taken.error)throw taken.error; if(taken.data&&taken.data.length){showToast("Ce pseudo est déjà pris. Choisis-en un autre.");return;}
+  if(email){const t=await db.rpc("email_taken",{e:email}); if(t.error)throw t.error; if(t.data){showToast("Cet email est déjà utilisé.");return;}}
+  const authEmail="j"+crypto.randomUUID().replace(/-/g,"").slice(0,16)+"@"+AUTH_DOMAIN;
+  const su=await db.auth.signUp({email:authEmail,password:pass});
+  if(su.error)throw su.error;
+  if(!su.data.session){showToast("Compte créé, mais la confirmation par email est activée dans Supabase. Désactive « Confirm email ».");return;}
+  currentUser=su.data.session.user;
+  const pp=await db.from("player_private").insert({id:currentUser.id,auth_email:authEmail,email:email||null}); if(pp.error)throw pp.error;
+  const pl=await db.from("players").insert({id:currentUser.id,nickname}); if(pl.error)throw pl.error;
+  $("authModal").classList.remove("open"); $("authPass").value=""; await init(); showToast("Bienvenue "+nickname+" !");
+}
+async function submitAuth(){
+  const b=$("authSubmit"); b.disabled=true;
+  try{ if(authMode==="signup") await doSignup(); else await doLogin(); }
+  catch(e){console.error(e); showToast(e.code==="23505"?"Ce pseudo ou cet email est déjà utilisé.":"Erreur : "+(e.message||"réessaie dans un instant."));}
+  finally{b.disabled=false;}
 }
 async function init(){
   try{
     setStatus("CONNEXION EN COURS");
     let {data:{session},error}=await db.auth.getSession();if(error)throw error;
-    if(!session){const signed=await db.auth.signInAnonymously();if(signed.error)throw signed.error;session=signed.data.session;}
-    currentUser=session.user;
-    const {data,error:profileError}=await db.from("players").select("id,nickname,created_at").eq("id",currentUser.id).maybeSingle();
-    if(profileError)throw profileError;player=data||null;
-    await loadData();setStatus("CONNECTÉ EN LIGNE");
-    if(!player)openPlayerModal("initial");
+    if(session&&session.user&&session.user.is_anonymous){await db.auth.signOut();session=null;}
+    currentUser=session?session.user:null; player=null;
+    if(currentUser){const {data,error:profileError}=await db.from("players").select("id,nickname,created_at").eq("id",currentUser.id).maybeSingle();
+    if(profileError)throw profileError;player=data||null;}
+    await loadData();setStatus(currentUser?"CONNECTÉ EN LIGNE":"MODE VISITEUR");renderAuthUi();
+    if(currentUser&&!player)openPlayerModal("initial");
   }catch(e){console.error(e);setStatus("ERREUR DE CONNEXION",true);showToast("Connexion impossible. Vérifie Internet et les réglages Supabase.");$("matchGrid").innerHTML='<div class="empty">Impossible de charger les données. Actualise la page dans quelques instants.</div>';}
 }
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
-$("newPlayerBtn").addEventListener("click",()=>openPlayerModal(player?"rename":"initial"));
+$("newPlayerBtn").addEventListener("click",()=>{if(!currentUser)openAuth("login");else openPlayerModal(player?"rename":"initial");});
+document.querySelectorAll(".auth-tab").forEach(t=>t.addEventListener("click",()=>openAuth(t.dataset.mode)));
+$("authSubmit").addEventListener("click",submitAuth);$("authCancel").addEventListener("click",()=>$("authModal").classList.remove("open"));
+["authIdent","authPseudo","authEmail","authPass"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")submitAuth();}));
+$("authModal").addEventListener("click",e=>{if(e.target===$("authModal"))$("authModal").classList.remove("open");});
+$("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();predictions=[];await init();switchTab("matches");showToast("Tu es déconnecté.");});
 $("renameBtn").addEventListener("click",()=>player&&openPlayerModal("rename"));
 $("switchBtn").addEventListener("click",async()=>{try{await loadData();showToast("Données actualisées.");}catch(e){console.error(e);showToast("Actualisation impossible.");}});
 $("playerSave").addEventListener("click",savePlayer);$("playerCancel").addEventListener("click",()=>$("playerModal").classList.remove("open"));$("pseudoInput").addEventListener("keydown",e=>{if(e.key==="Enter")savePlayer();});
