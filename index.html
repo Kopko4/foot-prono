@@ -140,7 +140,10 @@ function crestHtml(url, fallback){
   return `<div class="crest">${escapeHtml(fallback)}</div>`;
 }
 function renderMatches(){
-  const grid=$("matchGrid"); const visible=matches.filter(m=>activeSport==="Tous"||m.sport===activeSport); grid.innerHTML="";
+  const grid=$("matchGrid"); const now=Date.now(), recent=now-2*24*3600*1000;
+  const shown=m=>{const t=new Date(m.starts_at).getTime(); if(m.status==="live")return true; if(isFinished(m))return t>=recent; return t>=recent;};
+  const rank=m=>m.status==="live"?0:(isFinished(m)?2:1);
+  const visible=matches.filter(m=>(activeSport==="Tous"||m.sport===activeSport)&&shown(m)).sort((a,b)=>rank(a)-rank(b)||(rank(a)===2?new Date(b.starts_at)-new Date(a.starts_at):new Date(a.starts_at)-new Date(b.starts_at))); grid.innerHTML="";
   if(!visible.length){grid.innerHTML='<div class="empty">Aucune rencontre publiée pour le moment. Les rencontres apparaîtront ici dès qu’elles seront ajoutées au site.</div>';return;}
   visible.forEach(m=>{
     const pred=predictionFor(m.id), pts=pred?pointsFor(pred,m):null, allowed=canPredict(m);
