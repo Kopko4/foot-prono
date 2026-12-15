@@ -29,6 +29,9 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 .backdrop{display:none;position:fixed;inset:0;z-index:10;background:#000b;padding:18px;place-items:center}.backdrop.open{display:grid}.modal{width:min(420px,100%);background:#111a2b;border:1px solid #34445f;border-radius:20px;padding:22px;box-shadow:0 24px 80px #0009}.modal h3{margin:0 0 6px;font-size:21px}.modal p{color:var(--muted);font-size:13px;line-height:1.5}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:12px;color:var(--muted);font-weight:800}.field input{width:100%;background:#0b1220;color:white;border:1px solid #40516d;border-radius:10px;padding:12px}.score-row{display:flex;align-items:center;justify-content:center;gap:18px;margin:20px 0}.score-control{display:grid;justify-items:center;gap:8px;font-size:12px;color:var(--muted);max-width:42%}.score-control input{width:70px;text-align:center;background:#0b1220;color:white;border:1px solid #40516d;border-radius:10px;padding:12px 5px;font-size:22px;font-weight:900}.modal-actions{display:flex;gap:9px;margin-top:18px}.modal-actions button{flex:1;padding:11px;border-radius:10px;font-weight:850}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--green);color:#101727;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:850;display:none;z-index:20;box-shadow:0 8px 30px #0008}.toast.show{display:block}
 .crest.has-img{background:#f4f7ff;border-color:#f4f7ff}.crest img{width:34px;height:34px;object-fit:contain}
 .primary:disabled{opacity:.35;cursor:not-allowed}
+.classico{padding:5px 9px;border-radius:999px;font-weight:950;letter-spacing:.12em;color:#1a1200;background:linear-gradient(90deg,#ffe14d,#ffb300,#ffe14d);background-size:200% 100%;box-shadow:0 0 14px #ffd00099,0 0 2px #fff;animation:bolt 1.6s linear infinite,flash 2.4s ease-in-out infinite}
+.match-classico{border-color:#ffd000;box-shadow:0 0 0 1px #ffd00066,0 0 28px #ffb30033}
+@keyframes bolt{to{background-position:-200% 0}}@keyframes flash{0%,86%,100%{filter:brightness(1)}88%{filter:brightness(1.9)}90%{filter:brightness(1)}92%{filter:brightness(1.6)}}
 @media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:38px}.match-grid,.two-col{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:20px}}
 </style>
 </head>
@@ -136,6 +139,31 @@ async function savePlayer(){
   finally{button.disabled=false;}
 }
 function renderPlayerSelect(){ const select=$("playerSelect"); select.innerHTML=""; const o=document.createElement("option"); o.value=player?.id||"";o.textContent=player?.nickname||"Créer un pseudo";select.appendChild(o); }
+const RIVALRIES=[
+  [["psg","paris saint-germain","paris sg"],["marseille","olympique de marseille"]],
+  [["real madrid"],["barca","barcelona"]],
+  [["real madrid"],["atleti","atletico madrid","atletico de madrid"]],
+  [["inter","inter milan","internazionale"],["milan","ac milan"]],
+  [["juventus"],["inter","inter milan","internazionale"]],
+  [["juventus"],["torino"]],
+  [["roma","as roma"],["lazio","ss lazio"]],
+  [["man united","manchester united"],["liverpool"]],
+  [["man united","manchester united"],["man city","manchester city"]],
+  [["liverpool"],["everton"]],
+  [["arsenal"],["tottenham","tottenham hotspur","spurs"]],
+  [["bayern","bayern munich","fc bayern munchen","bayern munchen"],["dortmund","borussia dortmund"]],
+  [["ajax"],["feyenoord"]],
+  [["benfica"],["porto"]],
+  [["benfica"],["sporting cp","sporting"]],
+  [["lyon","olympique lyonnais"],["saint-etienne","st etienne","as saint-etienne"]],
+  [["flamengo"],["fluminense"]],
+  [["corinthians"],["palmeiras"]],
+  [["sevilla"],["real betis","betis"]],
+  [["celtic"],["rangers"]]
+];
+function normTeam(n){return String(n||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\b(fc|cf|ac|as|ss|sc)\b/g,m=>m).trim();}
+function teamIs(name,aliases){const n=normTeam(name);return aliases.some(a=>n===a||(a.length>5&&n.includes(a)));}
+function isClassico(m){return RIVALRIES.some(([a,b])=>(teamIs(m.home_team,a)&&teamIs(m.away_team,b))||(teamIs(m.home_team,b)&&teamIs(m.away_team,a)));}
 function crestHtml(url, fallback){
   if(typeof url==="string" && /^https:\/\//.test(url)) return `<div class="crest has-img"><img src="${escapeHtml(url)}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.parentNode.textContent='${escapeHtml(fallback).replace(/'/g,"")}'"></div>`;
   return `<div class="crest">${escapeHtml(fallback)}</div>`;
@@ -151,8 +179,8 @@ function renderMatches(){
     const initials=[String(m.home_team||"?").slice(0,2).toUpperCase(),String(m.away_team||"?").slice(0,2).toUpperCase()];
     const status=isFinished(m)?`Résultat : ${m.result_home} – ${m.result_away}`:(m.status==="live"?"En cours":"Début : "+formatDate(m.starts_at));
     const detail=pred?(isFinished(m)?`Ton choix : ${pred.prediction_home} – ${pred.prediction_away} · ${pts} pt${pts>1?"s":""}`:`Ton choix : ${pred.prediction_home} – ${pred.prediction_away} · En attente`):status;
-    const card=document.createElement("article"); card.className="match";
-    card.innerHTML=`<div class="match-top"><span class="sport-pill">${escapeHtml(m.sport)}</span><span>${escapeHtml(formatDate(m.starts_at))}</span></div><div class="teams"><div class="team">${crestHtml(m.home_crest,initials[0])}<span>${escapeHtml(m.home_team)}</span></div><div class="versus">VS</div><div class="team">${crestHtml(m.away_crest,initials[1])}<span>${escapeHtml(m.away_team)}</span></div></div><div class="match-bottom"><span class="muted">${escapeHtml(detail)}</span><button class="primary" type="button" ${allowed?"":"disabled"}>${pred?"Modifier":"Pronostiquer"}</button></div>`;
+    const card=document.createElement("article"); card.className="match"+(isClassico(m)?" match-classico":"");
+    card.innerHTML=`<div class="match-top"><span style="display:flex;align-items:center;flex-wrap:wrap;gap:6px"><span class="sport-pill">${escapeHtml(m.competition||m.sport)}</span>${isClassico(m)?'<span class="classico">⚡ CLASSICO ⚡</span>':""}</span><span>${escapeHtml(formatDate(m.starts_at))}</span></div><div class="teams"><div class="team">${crestHtml(m.home_crest,initials[0])}<span>${escapeHtml(m.home_team)}</span></div><div class="versus">VS</div><div class="team">${crestHtml(m.away_crest,initials[1])}<span>${escapeHtml(m.away_team)}</span></div></div><div class="match-bottom"><span class="muted">${escapeHtml(detail)}</span><button class="primary" type="button" ${allowed?"":"disabled"}>${pred?"Modifier":"Pronostiquer"}</button></div>`;
     const btn=card.querySelector("button"); if(allowed)btn.addEventListener("click",()=>openPrediction(m)); else btn.title="Les pronostics sont fermés pour cette rencontre.";
     grid.appendChild(card);
   });
@@ -199,7 +227,7 @@ function switchTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList
 async function refreshLeaderboard(){const {data,error}=await db.from("leaderboard").select("id,nickname,total_points,total_predictions").order("total_points",{ascending:false}).order("nickname");if(error)throw error;leaderboardData=data||[];renderStats();renderRanking();}
 async function loadData(){
   const [m,p]=await Promise.all([
-    db.from("matches").select("id,sport,home_team,away_team,home_crest,away_crest,starts_at,status,result_home,result_away").order("starts_at",{ascending:true}),
+    db.from("matches").select("id,sport,competition,home_team,away_team,home_crest,away_crest,starts_at,status,result_home,result_away").order("starts_at",{ascending:true}),
     db.from("predictions").select("id,player_id,match_id,prediction_home,prediction_away,created_at").eq("player_id",currentUser.id)
   ]);
   if(m.error)throw m.error;if(p.error)throw p.error;matches=m.data||[];predictions=p.data||[];await refreshLeaderboard();renderAll();
