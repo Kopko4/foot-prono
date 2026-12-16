@@ -44,6 +44,33 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 .chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#0e1626}.chat-form input{flex:1;background:#0b1220;color:#fff;border:1px solid #40516d;border-radius:10px;padding:11px 12px}.chat-empty{text-align:center;margin:auto}
 .chat-modal{width:min(560px,100%)}.chat-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}.chat-head h3{margin:0}.chat-head p{margin:4px 0 0}
 .online-tag{display:inline-flex;align-items:center;gap:6px}.live-dot.green{background:#39e07a;animation:none;box-shadow:0 0 8px #39e07a}
+.coins-pill{border:1px solid #f5c40066;background:#f5c40014;color:#ffd84d;padding:8px 12px;border-radius:999px;font-size:12.5px;font-weight:900}
+.shop-balance{font-size:22px;font-weight:950;color:#ffd84d;background:#f5c40012;border:1px solid #f5c40055;padding:8px 16px;border-radius:14px;white-space:nowrap}
+.shop-group{margin:18px 0 10px;font-size:15px;color:var(--muted);letter-spacing:.04em}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.shop-item{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.shop-item.on{border-color:var(--green);box-shadow:0 0 0 1px #b7ff3c55}.shop-item.rare{background:linear-gradient(160deg,#2a2208,#111a2b 60%);border-color:#d4a01788}
+.shop-item button{width:100%;padding:8px;font-size:12px}.shop-prev{height:70px;display:grid;place-items:center}.shop-name{font-weight:850;font-size:13px;min-height:32px;display:grid;place-items:center}
+.rare-tag{font-size:10px;font-weight:900;letter-spacing:.14em;color:#ffd84d;text-transform:uppercase;margin-top:-4px}
+.flag{width:20px;height:14px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px #0005}.flag-mid{width:30px;height:21px;object-fit:cover;border-radius:4px;margin-right:8px;vertical-align:-2px}.flag-big{width:72px;height:50px;object-fit:cover;border-radius:6px;box-shadow:0 2px 10px #0008}
+.who{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}.who.small{gap:5px}
+.av{--s:26px;width:var(--s);height:var(--s);border-radius:50%;display:inline-grid;place-items:center;font-size:calc(var(--s)*.58);background:#0b1220;border:2px solid #34445f;flex:none;line-height:1}
+.fr-silver{border-color:#c9d1dc;box-shadow:0 0 6px #c9d1dc88}.fr-gold{border-color:#f5c400;box-shadow:0 0 10px #f5c40099}.fr-neon{border-color:#b7ff3c;box-shadow:0 0 12px #b7ff3c,inset 0 0 6px #b7ff3c66}
+.fr-ice{border-color:#9be7ff;box-shadow:0 0 12px #55d6ff,inset 0 0 8px #9be7ff66}.fr-fire{border-color:#ff6a00;animation:frFire 1.2s ease-in-out infinite alternate}
+.fr-lightning{border-color:#ffe14d;animation:frBolt 2.2s infinite}.fr-rainbow{border:0;background:linear-gradient(#0b1220,#0b1220) padding-box,conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red) border-box;border:3px solid transparent;animation:spin360 4s linear infinite}
+.fr-galaxy{border:3px solid transparent;background:radial-gradient(circle at 30% 30%,#3b2a7a,#0b1220 70%) padding-box,conic-gradient(#7b2ff7,#f107a3,#00d4ff,#7b2ff7) border-box;box-shadow:0 0 16px #7b2ff7aa}
+@keyframes frFire{from{box-shadow:0 0 6px #ff3d00,0 -2px 10px #ffb300}to{box-shadow:0 0 16px #ff3d00,0 -6px 18px #ffb300}}
+@keyframes frBolt{0%,80%,100%{box-shadow:0 0 8px #ffd000}84%{box-shadow:0 0 24px #fff,0 0 40px #ffd000}88%{box-shadow:0 0 8px #ffd000}92%{box-shadow:0 0 20px #fff}}
+@keyframes spin360{to{filter:hue-rotate(360deg)}}
+.nm{font-weight:850}.nc-white{color:var(--text)}.nc-green{color:#b7ff3c}.nc-cyan{color:#55d6ff}.nc-gold{color:#ffd84d;text-shadow:0 0 8px #f5c40066}.nc-pink{color:#ff7ac6}.nc-red{color:#ff5a5a}
+.nc-fire,.nc-ocean,.nc-rainbow{background-clip:text;-webkit-background-clip:text;color:transparent}.nc-fire{background-image:linear-gradient(90deg,#ff3d00,#ffb300)}.nc-ocean{background-image:linear-gradient(90deg,#00d4ff,#7b2ff7)}
+.nc-rainbow{background-image:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,magenta,red);background-size:200% 100%;animation:bolt 3s linear infinite}
+.color-prev{font-size:17px}.profile-ident{display:flex;align-items:center;gap:16px}.look{display:flex;align-items:center;gap:6px}.jersey{filter:drop-shadow(0 3px 6px #0008)}
+.badges-panel{margin:14px 0}.badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
+.badge{background:#0b1220;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;gap:3px;opacity:.5}.badge.ok{opacity:1;border-color:#f5c40077;background:linear-gradient(160deg,#2a2208,#0b1220 70%)}
+.badge-ico{font-size:26px}.badge b{font-size:12.5px}.badge span:last-child{font-size:10.5px;color:var(--muted)}
+.msg-meta .who .nm{font-size:12px}
+@media(max-width:720px){.shop-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.profile-ident{gap:10px}}
 @media(max-width:720px){.chat-list{height:360px}.msg{max-width:88%}}
 @media(max-width:720px){.stats-grid{grid-template-columns:1fr}}
 @media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:38px}.match-grid,.two-col{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:20px}}
@@ -52,7 +79,7 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 <body>
 <header><div class="wrap nav">
   <div class="brand"><svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="fpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7ff3c"/><stop offset="1" stop-color="#55d6ff"/></linearGradient></defs><path d="M24 2 43 9v14c0 12-8 20-19 23C13 43 5 35 5 23V9z" fill="url(#fpg)"/><path d="M24 6.5 39 12v11c0 9.6-6.2 16.2-15 18.8C15.2 39.2 9 32.6 9 23V12z" fill="#0b1220"/><circle cx="24" cy="23.5" r="10.5" fill="#f4f7ff"/><polygon points="24,18.6 28.7,22 26.9,27.5 21.1,27.5 19.3,22" fill="#0b1220"/><g stroke="#0b1220" stroke-width="1.4" stroke-linecap="round"><path d="M24 18.6V13.2M28.7 22l5-1.7M26.9 27.5l3 4.3M21.1 27.5l-3 4.3M19.3 22l-5-1.7"/></g><path d="M31.5 9.5l1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.3z" fill="#b7ff3c"/></svg><div class="brand-text"><span class="brand-name"><span class="b1">FOOT</span><span class="b2">PRONO</span></span><span class="brand-tag">Pronostics foot pour tout le monde</span></div></div>
-  <div class="nav-right"><span class="tag online-tag" id="onlineTag" hidden><i class="live-dot green"></i><span id="onlineCount">1</span> en ligne</span><span class="tag">PRONOSTICS GRATUITS</span><select id="playerSelect" class="player-select" aria-label="Choisir un joueur"></select><button class="secondary" id="newPlayerBtn">Mon pseudo</button></div>
+  <div class="nav-right"><span class="tag online-tag" id="onlineTag" hidden><i class="live-dot green"></i><span id="onlineCount">1</span> en ligne</span><span class="tag">PRONOSTICS GRATUITS</span><button class="coins-pill" id="coinsPill" type="button" hidden title="Ouvrir la boutique">🪙 <span id="coinsVal">0</span></button><select id="playerSelect" class="player-select" aria-label="Choisir un joueur"></select><button class="secondary" id="newPlayerBtn">Mon pseudo</button></div>
 </div></header>
 <main class="wrap">
 <section class="hero">
@@ -66,7 +93,7 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
  <div class="stat"><b id="statRank">—</b><span>POSITION AU CLASSEMENT</span></div>
 </div>
 <nav class="tabs" aria-label="Navigation">
- <button class="tab active" data-tab="matches">Rencontres</button><button class="tab" data-tab="profile">Mon profil</button><button class="tab" data-tab="ranking">Classement</button><button class="tab" data-tab="history">Historique</button><button class="tab" data-tab="stats">⚽ Stats joueurs</button><button class="tab" data-tab="chat">💬 Chat</button>
+ <button class="tab active" data-tab="matches">Rencontres</button><button class="tab" data-tab="profile">Mon profil</button><button class="tab" data-tab="ranking">Classement</button><button class="tab" data-tab="history">Historique</button><button class="tab" data-tab="stats">⚽ Stats joueurs</button><button class="tab" data-tab="chat">💬 Chat</button><button class="tab" data-tab="shop">🛒 Boutique</button>
 </nav>
 <section id="matchesView">
  <div class="section-head"><div><h2>Les rencontres</h2><div class="sub">Fais ton pronostic avant le début de la rencontre, puis consulte tes points.</div></div><span class="tag" id="connectionStatus">CONNEXION EN COURS</span></div>
@@ -75,8 +102,9 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 </section>
 <section id="profileView" hidden>
  <div class="section-head"><div><h2>Mon profil</h2><div class="sub">Tes statistiques et ton identité de joueur.</div></div></div>
- <div class="panel profile-box"><div><div class="eyebrow">Joueur actif</div><div class="profile-name" id="profileName">—</div><div class="muted" id="profileSince">Connecte-toi pour jouer</div></div><div class="profile-actions"><button class="secondary" id="renameBtn">Changer de pseudo</button><button class="secondary" id="switchBtn">Actualiser</button><button class="secondary" id="logoutBtn">Se déconnecter</button></div></div>
+ <div class="panel profile-box"><div class="profile-ident"><div id="profileLook"></div><div><div class="eyebrow">Joueur actif</div><div class="profile-name" id="profileName">—</div><div class="muted" id="profileSince">Connecte-toi pour jouer</div></div></div><div class="profile-actions"><button class="secondary" id="renameBtn">Changer de pseudo</button><button class="secondary" id="switchBtn">Actualiser</button><button class="secondary" id="logoutBtn">Se déconnecter</button></div></div>
  <div class="stats"><div class="stat"><b id="profilePoints">0</b><span>POINTS TOTAUX</span></div><div class="stat"><b id="profileCorrect">0</b><span>PRONOSTICS RÉUSSIS</span></div><div class="stat"><b id="profileCount">0</b><span>PRONOSTICS ENREGISTRÉS</span></div></div>
+ <div class="panel badges-panel"><div class="eyebrow">🏅 Mes badges <span id="badgeCount" class="muted"></span></div><div class="badges-grid" id="badgesGrid"></div></div>
  <div class="info"><strong>Barème des points</strong><p>Score exact : 5 points au total. Bon vainqueur ou bon résultat (victoire/nul/défaite) : 3 points. Sinon : 0 point. Un score exact ne rapporte pas 5 + 3 : il rapporte 5 points au total.</p></div>
 </section>
 <section id="rankingView" hidden>
@@ -87,6 +115,14 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 <section id="historyView" hidden>
  <div class="section-head"><div><h2>Historique</h2><div class="sub">Retrouve les pronostics du joueur actif.</div></div></div>
  <div class="panel" id="historyList"></div>
+</section>
+<section id="shopView" hidden>
+ <div class="section-head"><div><h2>Boutique</h2><div class="sub">Gagne <b>10 🪙 par point</b> : score exact = 50 🪙, bon résultat = 30 🪙. 100 🪙 offertes à l’inscription.</div></div><div class="shop-balance">🪙 <span id="shopCoins">0</span></div></div>
+ <div class="filters" id="shopCats">
+  <button class="filter active" data-cat="jersey">👕 Maillots</button><button class="filter" data-cat="flag">🏳️ Drapeaux</button><button class="filter" data-cat="avatar">😎 Avatars</button><button class="filter" data-cat="frame">🖼️ Cadres</button><button class="filter" data-cat="color">🎨 Couleur du pseudo</button>
+ </div>
+ <input id="shopSearch" class="stats-search" type="search" placeholder="🔎 Rechercher (ex. : Algérie, Brésil…)" autocomplete="off">
+ <div id="shopGrid"></div>
 </section>
 <section id="chatView" hidden>
  <div class="section-head"><div><h2>Chat général</h2><div class="sub">Discute foot avec tous les joueurs. Reste respectueux 🙂</div></div></div>
@@ -266,7 +302,7 @@ function renderStats(){
 function renderRanking(){
   const body=$("rankingBody");body.innerHTML="";
   if(!leaderboardData.length){body.innerHTML='<tr><td colspan="4">Aucun joueur classé pour le moment.</td></tr>';return;}
-  leaderboardData.forEach((p,i)=>{const tr=document.createElement("tr"),you=p.id===currentUser?.id;tr.innerHTML=`<td class="rank">#${i+1}</td><td class="${you?"you":""}">${escapeHtml(p.nickname)}${you?" (toi)":""}</td><td>${Number(p.total_predictions)||0}</td><td><strong>${Number(p.total_points)||0}</strong></td>`;body.appendChild(tr);});
+  leaderboardData.forEach((p,i)=>{const tr=document.createElement("tr"),you=p.id===currentUser?.id;tr.innerHTML=`<td class="rank">#${i+1}</td><td class="${you?"you":""}">${who(p.id,p.nickname)}${you?" <span class=\"muted\">(toi)</span>":""}</td><td>${Number(p.total_predictions)||0}</td><td><strong>${Number(p.total_points)||0}</strong></td>`;body.appendChild(tr);});
 }
 function renderHistory(){
   const box=$("historyList");box.innerHTML="";
@@ -279,7 +315,7 @@ function renderHistory(){
     div.innerHTML=`<div><strong>${escapeHtml(m.home_team)} – ${escapeHtml(m.away_team)}</strong><div class="muted">Ton pronostic : ${pred.prediction_home} – ${pred.prediction_away} · ${escapeHtml(result)}</div></div><div class="points">${done?`+${pts} pt${pts>1?"s":""}`:"En attente"}</div>`;box.appendChild(div);
   });
 }
-function renderAll(){renderAuthUi();renderPlayerSelect();renderMatches();renderStats();renderRanking();renderHistory();}
+function renderAll(){renderAuthUi();renderPlayerSelect();renderMatches();renderStats();renderRanking();renderHistory();renderLook();}
 let playerStatsRows=null;
 async function loadStats(){
   if(playerStatsRows===null){
@@ -313,7 +349,7 @@ function renderStatsTables(){
 const chatSubs={};
 function fmtTime(v){const d=new Date(v);const sameDay=d.toDateString()===new Date().toDateString();return sameDay?d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):d.toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});}
 function msgHtml(m){const mine=currentUser&&m.player_id===currentUser.id;
-  return `<div class="msg${mine?" mine":""}" data-id="${m.id}"><div class="msg-meta"><b>${escapeHtml(m.nickname||"Joueur")}</b><span>${fmtTime(m.created_at)}</span>${mine?`<button class="msg-del" type="button" title="Supprimer" data-del="${m.id}">✕</button>`:""}</div><div class="msg-body">${escapeHtml(m.body)}</div></div>`;}
+  return `<div class="msg${mine?" mine":""}" data-id="${m.id}"><div class="msg-meta">${who(m.player_id,m.nickname||"Joueur",true)}<span>${fmtTime(m.created_at)}</span>${mine?`<button class="msg-del" type="button" title="Supprimer" data-del="${m.id}">✕</button>`:""}</div><div class="msg-body">${escapeHtml(m.body)}</div></div>`;}
 function appendMsg(pre,m){const list=$(pre+"List");if(!list||list.querySelector(`[data-id="${m.id}"]`))return;const empty=list.querySelector(".chat-empty");if(empty)empty.remove();
   const near=list.scrollHeight-list.scrollTop-list.clientHeight<80;list.insertAdjacentHTML("beforeend",msgHtml(m));if(near)list.scrollTop=list.scrollHeight;}
 async function openRoom(pre,room){
@@ -357,14 +393,116 @@ function startPresence(){
     presenceChannel.on("presence",{event:"sync"},upd).subscribe(async st=>{if(st==="SUBSCRIBED"){await presenceChannel.track({at:Date.now()});upd();}});
   }catch(e){console.error(e);}
 }
-function switchTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));["matches","profile","ranking","history","stats","chat"].forEach(v=>$(v+"View").hidden=v!==tab);if(tab==="chat")openRoom("gchat","general");if(tab==="stats")loadStats();}
+const CATALOG={"avatars":[["ball","⚽","Ballon",0],["star","⭐","Étoile",80],["goal","🥅","Cage",80],["boot","👟","Crampon",100],["glove","🧤","Gant de gardien",120],["fire","🔥","Feu",150],["lightning","⚡","Éclair",200],["lion","🦁","Lion",250],["eagle","🦅","Aigle",250],["wolf","🐺","Loup",250],["robot","🤖","Robot",300],["alien","👽","Alien",300],["rocket","🚀","Fusée",350],["ninja","🥷","Ninja",400],["trophy","🏆","Trophée",500],["goat","🐐","GOAT",700],["crown","👑","Couronne",800],["dragon","🐉","Dragon",1000],["diamond","💎","Diamant",1500]],"frames":[["none","Aucun",0],["silver","Argent",150],["gold","Or",400],["neon","Néon",500],["ice","Glace",600],["fire","Flammes",800],["lightning","Foudre",1200],["rainbow","Arc-en-ciel",1500],["galaxy","Galaxie",2500]],"colors":[["white","Blanc",0],["green","Vert fluo",150],["cyan","Cyan",150],["gold","Or",300],["pink","Rose",300],["red","Rouge",300],["fire","Dégradé feu",800],["ocean","Dégradé océan",800],["rainbow","Arc-en-ciel animé",2000]],"flags":[["af","Afghanistan"],["za","Afrique du Sud"],["al","Albanie"],["dz","Algérie"],["de","Allemagne"],["ad","Andorre"],["gb-eng","Angleterre"],["ao","Angola"],["ag","Antigua-et-Barbuda"],["sa","Arabie saoudite"],["ar","Argentine"],["am","Arménie"],["au","Australie"],["at","Autriche"],["az","Azerbaïdjan"],["bs","Bahamas"],["bh","Bahreïn"],["bd","Bangladesh"],["bb","Barbade"],["be","Belgique"],["bz","Belize"],["bt","Bhoutan"],["by","Biélorussie"],["bo","Bolivie"],["ba","Bosnie-Herzégovine"],["bw","Botswana"],["bn","Brunei"],["br","Brésil"],["bg","Bulgarie"],["bf","Burkina Faso"],["bi","Burundi"],["bj","Bénin"],["kh","Cambodge"],["cm","Cameroun"],["ca","Canada"],["cv","Cap-Vert"],["cl","Chili"],["cn","Chine"],["cy","Chypre"],["co","Colombie"],["km","Comores"],["cg","Congo-Brazzaville"],["cd","Congo-Kinshasa"],["kp","Corée du Nord"],["kr","Corée du Sud"],["cr","Costa Rica"],["hr","Croatie"],["cu","Cuba"],["cw","Curaçao"],["ci","Côte d’Ivoire"],["dk","Danemark"],["dj","Djibouti"],["dm","Dominique"],["es","Espagne"],["ee","Estonie"],["sz","Eswatini"],["fj","Fidji"],["fi","Finlande"],["fr","France"],["ga","Gabon"],["gm","Gambie"],["gh","Ghana"],["gi","Gibraltar"],["gd","Grenade"],["gr","Grèce"],["gp","Guadeloupe"],["gt","Guatemala"],["gn","Guinée"],["gq","Guinée équatoriale"],["gw","Guinée-Bissau"],["gy","Guyana"],["ge","Géorgie"],["ht","Haïti"],["hn","Honduras"],["hu","Hongrie"],["in","Inde"],["id","Indonésie"],["iq","Irak"],["ir","Iran"],["ie","Irlande"],["gb-nir","Irlande du Nord"],["is","Islande"],["il","Israël"],["it","Italie"],["jm","Jamaïque"],["jp","Japon"],["jo","Jordanie"],["kz","Kazakhstan"],["ke","Kenya"],["kg","Kirghizstan"],["ki","Kiribati"],["xk","Kosovo"],["kw","Koweït"],["re","La Réunion"],["la","Laos"],["ls","Lesotho"],["lv","Lettonie"],["lb","Liban"],["lr","Liberia"],["ly","Libye"],["li","Liechtenstein"],["lt","Lituanie"],["lu","Luxembourg"],["mk","Macédoine du Nord"],["mg","Madagascar"],["my","Malaisie"],["mw","Malawi"],["mv","Maldives"],["ml","Mali"],["mt","Malte"],["ma","Maroc"],["mq","Martinique"],["mu","Maurice"],["mr","Mauritanie"],["mx","Mexique"],["fm","Micronésie"],["md","Moldavie"],["mc","Monaco"],["mn","Mongolie"],["me","Monténégro"],["mz","Mozambique"],["mm","Myanmar (Birmanie)"],["na","Namibie"],["nr","Nauru"],["ni","Nicaragua"],["ne","Niger"],["ng","Nigeria"],["no","Norvège"],["nc","Nouvelle-Calédonie"],["nz","Nouvelle-Zélande"],["np","Népal"],["om","Oman"],["ug","Ouganda"],["uz","Ouzbékistan"],["pk","Pakistan"],["pw","Palaos"],["pa","Panama"],["pg","Papouasie-Nouvelle-Guinée"],["py","Paraguay"],["gb-wls","Pays de Galles"],["nl","Pays-Bas"],["ph","Philippines"],["pl","Pologne"],["pf","Polynésie française"],["pr","Porto Rico"],["pt","Portugal"],["pe","Pérou"],["qa","Qatar"],["hk","R.A.S. chinoise de Hong Kong"],["ro","Roumanie"],["gb","Royaume-Uni"],["ru","Russie"],["rw","Rwanda"],["cf","République centrafricaine"],["do","République dominicaine"],["kn","Saint-Christophe-et-Niévès"],["sm","Saint-Marin"],["vc","Saint-Vincent-et-les Grenadines"],["lc","Sainte-Lucie"],["sv","Salvador"],["ws","Samoa"],["st","Sao Tomé-et-Principe"],["rs","Serbie"],["sc","Seychelles"],["sl","Sierra Leone"],["sg","Singapour"],["sk","Slovaquie"],["si","Slovénie"],["so","Somalie"],["sd","Soudan"],["ss","Soudan du Sud"],["lk","Sri Lanka"],["ch","Suisse"],["sr","Suriname"],["se","Suède"],["sy","Syrie"],["sn","Sénégal"],["tj","Tadjikistan"],["tz","Tanzanie"],["tw","Taïwan"],["td","Tchad"],["cz","Tchéquie"],["ps","Territoires palestiniens"],["th","Thaïlande"],["tl","Timor oriental"],["tg","Togo"],["to","Tonga"],["tt","Trinité-et-Tobago"],["tn","Tunisie"],["tm","Turkménistan"],["tr","Turquie"],["tv","Tuvalu"],["ua","Ukraine"],["uy","Uruguay"],["vu","Vanuatu"],["ve","Venezuela"],["vn","Viêt Nam"],["ye","Yémen"],["zm","Zambie"],["zw","Zimbabwe"],["gb-sct","Écosse"],["eg","Égypte"],["ae","Émirats arabes unis"],["ec","Équateur"],["er","Érythrée"],["va","État de la Cité du Vatican"],["us","États-Unis"],["et","Éthiopie"],["fo","Îles Féroé"],["mh","Îles Marshall"],["sb","Îles Salomon"]],"flagPrice":100,"jerseys":[["n-de","Allemagne","solid","#ffffff","#111111","#111111",200],["n-gb-eng","Angleterre","solid","#ffffff","#1b2a5c","#1b2a5c",200],["n-at","Autriche","solid","#d4102b","#ffffff","#ffffff",200],["n-be","Belgique","solid","#c8102e","#111111","#f5c400",200],["n-ba","Bosnie-Herzégovine","solid","#1e3a8a","#f5c400","#ffffff",200],["n-hr","Croatie","checker","#ffffff","#d4102b","#1e3a8a",200],["n-gb-sct","Écosse","solid","#1b2a5c","#ffffff","#ffffff",200],["n-es","Espagne","solid","#c8102e","#f5c400","#f5c400",200],["n-fr","France","solid","#1d3c8f","#ffffff","#d4102b",200],["n-no","Norvège","solid","#c8102e","#ffffff","#1b2a5c",200],["n-nl","Pays-Bas","solid","#f36c21","#111111","#111111",200],["n-pt","Portugal","solid","#8c1c2a","#1f7a3a","#c9a227",200],["n-se","Suède","solid","#f5c400","#1e4fa3","#1e4fa3",200],["n-ch","Suisse","solid","#d4102b","#ffffff","#ffffff",200],["n-cz","Tchéquie","solid","#d4102b","#1e3a8a","#ffffff",200],["n-tr","Turquie","solid","#d4102b","#ffffff","#ffffff",200],["n-za","Afrique du Sud","solid","#f5c400","#1f7a3a","#1f7a3a",200],["n-dz","Algérie","solid","#ffffff","#1f7a3a","#1f7a3a",200],["n-cv","Cap-Vert","solid","#1e4fa3","#d4102b","#ffffff",200],["n-ci","Côte d'Ivoire","solid","#f36c21","#1f9a4a","#1f9a4a",200],["n-eg","Égypte","solid","#c8102e","#111111","#ffffff",200],["n-gh","Ghana","solid","#ffffff","#111111","#f5c400",200],["n-ma","Maroc","solid","#c8102e","#1f7a3a","#1f7a3a",200],["n-cd","RD Congo","solid","#5bb4e5","#d4102b","#f5c400",200],["n-sn","Sénégal","solid","#ffffff","#1f9a4a","#f5c400",200],["n-tn","Tunisie","solid","#d4102b","#ffffff","#ffffff",200],["n-sa","Arabie saoudite","solid","#0f7a3a","#ffffff","#ffffff",200],["n-au","Australie","solid","#f5c400","#0f6b3a","#0f6b3a",200],["n-kr","Corée du Sud","solid","#d4102b","#111111","#ffffff",200],["n-ir","Iran","solid","#ffffff","#d4102b","#1f9a4a",200],["n-iq","Irak","solid","#0f7a3a","#ffffff","#ffffff",200],["n-jp","Japon","solid","#1b3a8a","#ffffff","#d4102b",200],["n-jo","Jordanie","solid","#ffffff","#c8102e","#c8102e",200],["n-uz","Ouzbékistan","solid","#ffffff","#1e88c7","#1e88c7",200],["n-qa","Qatar","solid","#7a1035","#ffffff","#ffffff",200],["n-ca","Canada","solid","#d4102b","#ffffff","#ffffff",200],["n-cw","Curaçao","solid","#1e4fa3","#f5c400","#f5c400",200],["n-us","États-Unis","solid","#ffffff","#1b2a5c","#d4102b",200],["n-ht","Haïti","solid","#1e3a8a","#d4102b","#ffffff",200],["n-mx","Mexique","solid","#0f6b3a","#ffffff","#d4102b",200],["n-pa","Panama","solid","#d4102b","#ffffff","#1e3a8a",200],["n-ar","Argentine","vstripes","#75aadb","#ffffff","#111111",200],["n-br","Brésil","solid","#f5d000","#0f8a3a","#0f8a3a",200],["n-co","Colombie","solid","#f5d000","#1e3a8a","#d4102b",200],["n-ec","Équateur","solid","#f5d000","#1e3a8a","#d4102b",200],["n-py","Paraguay","vstripes","#d4102b","#ffffff","#1e3a8a",200],["n-uy","Uruguay","solid","#75aadb","#ffffff","#111111",200],["n-nz","Nouvelle-Zélande","solid","#ffffff","#111111","#111111",200],["n-it","Italie","solid","#1e5bc6","#ffffff","#c9a227",200],["n-cm","Cameroun","solid","#0f7a3a","#d4102b","#f5c400",200],["n-ng","Nigeria","solid","#1f9a4a","#ffffff","#ffffff",200],["n-dk","Danemark","solid","#c8102e","#ffffff","#ffffff",200],["n-pl","Pologne","solid","#ffffff","#d4102b","#d4102b",200],["n-cl","Chili","solid","#d4102b","#1e3a8a","#ffffff",200],["c-rn","Rayé rouge & noir","vstripes","#d4102b","#111111","#111111",350],["c-bw","Rayé noir & blanc","vstripes","#ffffff","#111111","#111111",350],["c-bb","Rayé bleu & blanc","vstripes","#ffffff","#1e5bc6","#1e5bc6",350],["c-gb","Grenat & bleu","vstripes","#7a1035","#1e3a8a","#c9a227",400],["c-sky","Bleu ciel","solid","#75aadb","#ffffff","#ffffff",250],["c-royal","Blanc royal","solid","#ffffff","#c9a227","#c9a227",300],["c-navy","Bleu nuit à bande rouge","center","#1b2a5c","#d4102b","#ffffff",400],["c-hoops","Cerclé vert & blanc","hoops","#0f7a3a","#ffffff","#ffffff",400],["c-rw","Cerclé rouge & blanc","hoops","#d4102b","#ffffff","#ffffff",400],["c-sash","Écharpe rouge","sash","#ffffff","#d4102b","#d4102b",450],["c-yb","Jaune & noir","solid","#f5d000","#111111","#111111",300],["c-violet","Violet","solid","#5b2a86","#ffffff","#ffffff",300],["c-orange","Orange vif","solid","#f36c21","#111111","#111111",300],["c-pink","Rose","solid","#f4a6c6","#111111","#111111",300],["c-halves","Moitié bleu / rouge","halves","#1e3a8a","#d4102b","#ffffff",500],["c-gold","Doré légendaire","solid","#d4a017","#111111","#111111",1500],["c-black","Noir intégral","solid","#141414","#c9a227","#c9a227",800]]};
+const SKINS=new Map();
+CATALOG.avatars.forEach(([k,e,n,p])=>SKINS.set("av-"+k,{id:"av-"+k,kind:"avatar",name:n,price:p,value:e}));
+CATALOG.frames.forEach(([k,n,p])=>SKINS.set("fr-"+k,{id:"fr-"+k,kind:"frame",name:n,price:p,value:k}));
+CATALOG.colors.forEach(([k,n,p])=>SKINS.set("nc-"+k,{id:"nc-"+k,kind:"color",name:n,price:p,value:k}));
+CATALOG.flags.forEach(([c,n])=>SKINS.set("fl-"+c,{id:"fl-"+c,kind:"flag",name:n,price:CATALOG.flagPrice,value:c}));
+CATALOG.jerseys.forEach(([k,n,pat,c1,c2,c3,p])=>SKINS.set("js-"+k,{id:"js-"+k,kind:"jersey",name:k.startsWith("n-")?"Maillot "+n:n,group:k.startsWith("n-")?"Sélections nationales":"Styles club",price:p,value:[pat,c1,c2,c3].join("|")}));
+const SLOT={avatar:"avatar",frame:"frame",color:"name_color",flag:"flag",jersey:"jersey"};
+let coins=null, owned=new Set(), cosmetics=new Map(), shopCat="jersey";
+function look(pid){return cosmetics.get(String(pid))||{};}
+function flagImg(code,cls="flag"){return code?`<img class="${cls}" src="https://flagcdn.com/w40/${escapeHtml(code)}.png" alt="" loading="lazy" onerror="this.remove()">`:"";}
+function avatarHtml(c,size){const av=SKINS.get(c.avatar)||SKINS.get("av-ball");const fr=(SKINS.get(c.frame)||{}).value||"none";return `<span class="av fr-${fr}" style="--s:${size}px">${av.value}</span>`;}
+function who(pid,nick,small){const c=look(pid);const col=(SKINS.get(c.name_color)||{}).value||"white";const fl=(SKINS.get(c.flag)||{}).value;
+  return `<span class="who${small?" small":""}">${avatarHtml(c,small?20:26)}${flagImg(fl)}<span class="nm nc-${col}">${escapeHtml(nick||"Joueur")}</span></span>`;}
+let jerseyN=0;
+function jerseySvg(value,size){const [pat,c1,c2,c3]=String(value||"solid|#fff|#111|#111").split("|");const id="jc"+(++jerseyN);
+  const body="M30 14 L42 8 Q50 15 58 8 L70 14 L92 30 L81 45 L72 39 L72 94 L28 94 L28 39 L19 45 L8 30 Z";
+  let deco="";
+  if(pat==="vstripes")for(let x=31;x<72;x+=14)deco+=`<rect x="${x}" y="0" width="7" height="100" fill="${c2}"/>`;
+  else if(pat==="hoops")for(let y=22;y<96;y+=16)deco+=`<rect x="0" y="${y}" width="100" height="8" fill="${c2}"/>`;
+  else if(pat==="sash")deco=`<polygon points="62,0 78,0 38,100 22,100" fill="${c2}"/>`;
+  else if(pat==="halves")deco=`<rect x="50" y="0" width="50" height="100" fill="${c2}"/>`;
+  else if(pat==="center")deco=`<rect x="42" y="0" width="16" height="100" fill="${c2}"/>`;
+  else if(pat==="checker")for(let y=0;y<100;y+=9)for(let x=0;x<100;x+=9)if(((x+y)/9)%2===0)deco+=`<rect x="${x}" y="${y}" width="9" height="9" fill="${c2}"/>`;
+  return `<svg class="jersey" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="100" height="100" fill="${c1}"/>${deco}<path d="M8 30 L19 45 L22 41 L11 27 Z M92 30 L81 45 L78 41 L89 27 Z" fill="${c3}"/></g><path d="${body}" fill="none" stroke="#0006" stroke-width="1.5"/><path d="M42 8 Q50 18 58 8" fill="none" stroke="${c3}" stroke-width="3.5" stroke-linecap="round"/></svg>`;}
+async function loadCosmetics(){
+  try{const {data,error}=await db.from("players").select("id,avatar,flag,frame,name_color,jersey");if(error)throw error;
+    cosmetics=new Map((data||[]).map(r=>[String(r.id),r]));}catch(e){console.warn("Skins indisponibles",e);}
+}
+async function loadWallet(){
+  if(!currentUser){coins=null;owned=new Set();renderCoins();return;}
+  try{const [c,o]=await Promise.all([db.rpc("my_coins"),db.from("player_skins").select("skin_id")]);
+    if(c.error)throw c.error;if(o.error)throw o.error;coins=c.data;owned=new Set((o.data||[]).map(r=>r.skin_id));}
+  catch(e){console.warn("Boutique indisponible",e);coins=null;}
+  renderCoins();
+}
+function renderCoins(){const show=currentUser&&coins!==null;$("coinsPill").hidden=!show;$("coinsVal").textContent=show?coins.toLocaleString("fr-FR"):"0";$("shopCoins").textContent=show?coins.toLocaleString("fr-FR"):"—";}
+function isOwned(id){const sk=SKINS.get(id);return sk&&(sk.price===0||owned.has(id));}
+function equippedId(kind){const c=look(currentUser&&currentUser.id);return c[SLOT[kind]]||null;}
+function previewHtml(sk){
+  if(sk.kind==="jersey")return jerseySvg(sk.value,64);
+  if(sk.kind==="flag")return flagImg(sk.value,"flag-big");
+  if(sk.kind==="avatar")return `<span class="av fr-none" style="--s:56px">${sk.value}</span>`;
+  if(sk.kind==="frame")return `<span class="av fr-${sk.value}" style="--s:56px">${(SKINS.get(look(currentUser&&currentUser.id).avatar)||SKINS.get("av-ball")).value}</span>`;
+  if(sk.kind==="color")return `<span class="nm nc-${sk.value} color-prev">${escapeHtml(player?.nickname||"Pseudo")}</span>`;
+  return "";}
+function renderShop(){
+  renderCoins();
+  const q=normTeam($("shopSearch").value).trim();
+  $("shopSearch").hidden=!(shopCat==="flag"||shopCat==="jersey");
+  let items=[...SKINS.values()].filter(s=>s.kind===shopCat&&(!q||normTeam(s.name).includes(q)));
+  if(shopCat==="flag")items.sort((a,b)=>a.name.localeCompare(b.name,"fr"));
+  const eq=currentUser?equippedId(shopCat):null;
+  const card=sk=>{const own=isOwned(sk.id), on=eq===sk.id||(!eq&&sk.price===0&&(sk.kind==="frame"||sk.kind==="color"||sk.kind==="avatar"));
+    let btn;
+    if(!currentUser)btn=`<button class="secondary" data-login>Se connecter</button>`;
+    else if(on)btn=(sk.kind==="flag"||sk.kind==="jersey")?`<button class="secondary" data-unequip="${sk.id}">✓ Équipé · Retirer</button>`:`<button class="secondary" disabled>✓ Équipé</button>`;
+    else if(own)btn=`<button class="primary" data-equip="${sk.id}">Équiper</button>`;
+    else btn=`<button class="primary buy" data-buy="${sk.id}" ${coins!==null&&coins<sk.price?"disabled":""}>🪙 ${sk.price.toLocaleString("fr-FR")}</button>`;
+    return `<div class="shop-item${on?" on":""}${sk.price>=1000?" rare":""}"><div class="shop-prev">${previewHtml(sk)}</div><div class="shop-name">${escapeHtml(sk.name)}</div>${sk.price>=1000?'<div class="rare-tag">Légendaire</div>':""}${btn}</div>`;};
+  let html="";
+  if(shopCat==="jersey"){["Sélections nationales","Styles club"].forEach(g=>{const it=items.filter(s=>s.group===g);if(it.length)html+=`<h3 class="shop-group">${g}</h3><div class="shop-grid">${it.map(card).join("")}</div>`;});}
+  else html=`<div class="shop-grid">${items.map(card).join("")}</div>`;
+  $("shopGrid").innerHTML=items.length?html:'<p class="muted">Rien trouvé.</p>';
+}
+async function buySkin(id){
+  const sk=SKINS.get(id);if(!sk)return;
+  if(coins!==null&&coins<sk.price){showToast("Pas assez de pièces. Fais des pronos pour en gagner !");return;}
+  const {data,error}=await db.rpc("buy_skin",{p_skin:id});
+  if(error){showToast(error.message||"Achat impossible.");return;}
+  coins=data;owned.add(id);showToast(`${sk.name} débloqué ! 🎉`);await equipSkin(id,true);
+}
+async function equipSkin(id,silent){
+  const sk=SKINS.get(id);if(!sk||!currentUser)return;
+  const col=SLOT[sk.kind];const {error}=await db.from("players").update({[col]:id}).eq("id",currentUser.id);
+  if(error){showToast(error.message||"Impossible d'équiper.");return;}
+  const c={...look(currentUser.id)};c[col]=id;cosmetics.set(String(currentUser.id),c);if(!silent)showToast(`${sk.name} équipé.`);
+  renderShop();renderAll();
+}
+async function unequip(id){const sk=SKINS.get(id);if(!sk||!currentUser)return;const col=SLOT[sk.kind];
+  const {error}=await db.from("players").update({[col]:null}).eq("id",currentUser.id);if(error){showToast("Impossible de retirer.");return;}
+  const c={...look(currentUser.id)};c[col]=null;cosmetics.set(String(currentUser.id),c);renderShop();renderAll();}
+function computeBadges(){
+  const st=playerStats();const exact=predictions.filter(pr=>{const m=matches.find(x=>String(x.id)===String(pr.match_id));return m&&isFinished(m)&&pointsFor(pr,m)===5;}).length;
+  const rank=leaderboardData.findIndex(x=>currentUser&&x.id===currentUser.id)+1;
+  const ownedFlags=[...owned].filter(i=>i.startsWith("fl-")).length, ownedJ=[...owned].filter(i=>i.startsWith("js-")).length;
+  return [
+    ["🎯","Premier prono","Faire ton 1er pronostic",st.count>=1],["📈","Régulier","10 pronostics",st.count>=10],["🏃","Marathonien","50 pronostics",st.count>=50],
+    ["🎯","Sniper","1 score exact",exact>=1],["🔫","Tireur d'élite","5 scores exacts",exact>=5],["🧠","Devin","15 scores exacts",exact>=15],
+    ["💯","Centurion","100 points",st.points>=100],["👑","Légende","500 points",st.points>=500],["🥇","Numéro 1","Être 1er du classement",rank===1&&st.points>0],
+    ["🛍️","Collectionneur","Posséder 5 skins",owned.size>=5],["🌍","Globe-trotter","Posséder 10 drapeaux",ownedFlags>=10],["👕","Fan de maillots","Posséder 5 maillots",ownedJ>=5]];
+}
+function renderLook(){
+  const box=$("profileLook");if(!box)return;
+  if(!currentUser){box.innerHTML="";$("badgesGrid").innerHTML='<p class="muted">Connecte-toi pour gagner des badges.</p>';$("badgeCount").textContent="";return;}
+  const c=look(currentUser.id);const js=SKINS.get(c.jersey);
+  box.innerHTML=`<div class="look">${avatarHtml(c,64)}${js?jerseySvg(js.value,58):""}</div>`;
+  const col=(SKINS.get(c.name_color)||{}).value||"white";const fl=(SKINS.get(c.flag)||{}).value;
+  $("profileName").innerHTML=`${flagImg(fl,"flag-mid")}<span class="nm nc-${col}">${escapeHtml(player?.nickname||"Aucun joueur")}</span>`;
+  const b=computeBadges();$("badgeCount").textContent=`(${b.filter(x=>x[3]).length}/${b.length})`;
+  $("badgesGrid").innerHTML=b.map(([e,n,d,ok])=>`<div class="badge${ok?" ok":""}" title="${escapeHtml(d)}"><span class="badge-ico">${ok?e:"🔒"}</span><b>${escapeHtml(n)}</b><span>${escapeHtml(d)}</span></div>`).join("");
+}
+function switchTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));["matches","profile","ranking","history","stats","chat","shop"].forEach(v=>$(v+"View").hidden=v!==tab);if(tab==="shop")renderShop();if(tab==="chat")openRoom("gchat","general");if(tab==="stats")loadStats();}
 async function refreshLeaderboard(){const {data,error}=await db.from("leaderboard").select("id,nickname,total_points,total_predictions").order("total_points",{ascending:false}).order("nickname");if(error)throw error;leaderboardData=data||[];renderStats();renderRanking();}
 async function loadData(){
   const [m,p]=await Promise.all([
     db.from("matches").select("id,sport,competition,home_team,away_team,home_crest,away_crest,starts_at,status,result_home,result_away").order("starts_at",{ascending:true}),
     currentUser?db.from("predictions").select("id,player_id,match_id,prediction_home,prediction_away,created_at").eq("player_id",currentUser.id):Promise.resolve({data:[],error:null})
   ]);
-  if(m.error)throw m.error;if(p.error)throw p.error;matches=m.data||[];predictions=p.data||[];await refreshLeaderboard();renderAll();
+  if(m.error)throw m.error;if(p.error)throw p.error;matches=m.data||[];predictions=p.data||[];await refreshLeaderboard();await loadCosmetics();await loadWallet();renderAll();
 }
 let authMode="login";
 const AUTH_DOMAIN="joueurs.footprono.app";
@@ -430,7 +568,11 @@ async function init(){
 }
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));$("statsComp").addEventListener("change",renderStatsTables);
 ["gchat","mchat"].forEach(pre=>{$(pre+"Send").addEventListener("click",()=>sendMsg(pre));$(pre+"Input").addEventListener("keydown",e=>{if(e.key==="Enter")sendMsg(pre);});$(pre+"List").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d)deleteMsg(d.dataset.del);});});
-$("mchatClose").addEventListener("click",closeMatchChat);$("chatModal").addEventListener("click",e=>{if(e.target===$("chatModal"))closeMatchChat();});$("statsSearch").addEventListener("input",renderStatsTables);
+$("mchatClose").addEventListener("click",closeMatchChat);
+$("shopCats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;shopCat=b.dataset.cat;$("shopSearch").value="";document.querySelectorAll("#shopCats .filter").forEach(x=>x.classList.toggle("active",x===b));$("shopSearch").placeholder=shopCat==="flag"?"🔎 Rechercher un pays (ex. : Algérie)":"🔎 Rechercher un maillot (ex. : Brésil)";renderShop();});
+$("shopSearch").addEventListener("input",renderShop);
+$("shopGrid").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;if(t.dataset.buy)buySkin(t.dataset.buy);else if(t.dataset.equip)equipSkin(t.dataset.equip);else if(t.dataset.unequip)unequip(t.dataset.unequip);else if(t.hasAttribute("data-login"))openAuth("signup");});
+$("coinsPill").addEventListener("click",()=>switchTab("shop"));$("chatModal").addEventListener("click",e=>{if(e.target===$("chatModal"))closeMatchChat();});$("statsSearch").addEventListener("input",renderStatsTables);
 $("newPlayerBtn").addEventListener("click",()=>{if(!currentUser)openAuth("login");else openPlayerModal(player?"rename":"initial");});
 document.querySelectorAll(".auth-tab").forEach(t=>t.addEventListener("click",()=>openAuth(t.dataset.mode)));
 $("authSubmit").addEventListener("click",submitAuth);$("authCancel").addEventListener("click",()=>$("authModal").classList.remove("open"));
