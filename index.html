@@ -36,6 +36,15 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat-list{margin-top:10px}.ps-row{display:grid;grid-template-columns:28px 34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #9aa8bf20}.ps-row:last-child{border:0}.ps-rank{color:var(--green);font-weight:950}.ps-crest{width:30px;height:30px;border-radius:8px;background:#f4f7ff;display:grid;place-items:center;overflow:hidden}.ps-crest img{width:24px;height:24px;object-fit:contain}.ps-name{font-weight:850;font-size:14px}.ps-sub{color:var(--muted);font-size:11.5px;margin-top:2px}.ps-val{text-align:right}.ps-val b{display:block;color:var(--green);font-size:20px;line-height:1}.ps-val span{color:var(--muted);font-size:10.5px}.ps-row.first .ps-name{color:#ffe14d}
 .stats-search{width:100%;margin:0 0 14px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:14px}.stats-search:focus{outline:2px solid var(--green);border-color:transparent}
 .day-bar{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:6px;scrollbar-width:thin}.day-chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:104px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text)}.day-chip .day-name{font-weight:900;font-size:13.5px}.day-chip .day-count{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}.day-chip.active{background:var(--green);border-color:var(--green);color:#101727;box-shadow:0 0 18px #b7ff3c44}.day-chip.active .day-count{color:#1f2b12}.live-dot{width:7px;height:7px;border-radius:50%;background:#ff4d4d;display:inline-block;animation:flash 1.2s infinite}
+.mb-actions{display:flex;gap:8px;align-items:center}.chat-btn{padding:8px 11px}
+.chat-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.chat-list{height:420px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px}.chat-modal .chat-list{height:340px}
+.msg{max-width:78%;align-self:flex-start;background:var(--panel2);border:1px solid #2c3b57;border-radius:14px 14px 14px 4px;padding:8px 11px}.msg.mine{align-self:flex-end;background:#1f3311;border-color:#3d5a1c;border-radius:14px 14px 4px 14px}
+.msg-meta{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted);margin-bottom:3px}.msg-meta b{color:var(--cyan);font-size:12px}.msg.mine .msg-meta b{color:var(--green)}.msg-body{font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.msg-del{margin-left:auto;background:none;border:0;color:var(--muted);font-size:11px;padding:0 2px;opacity:.6}.msg-del:hover{opacity:1;color:#ff8b8b}
+.chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#0e1626}.chat-form input{flex:1;background:#0b1220;color:#fff;border:1px solid #40516d;border-radius:10px;padding:11px 12px}.chat-empty{text-align:center;margin:auto}
+.chat-modal{width:min(560px,100%)}.chat-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}.chat-head h3{margin:0}.chat-head p{margin:4px 0 0}
+.online-tag{display:inline-flex;align-items:center;gap:6px}.live-dot.green{background:#39e07a;animation:none;box-shadow:0 0 8px #39e07a}
+@media(max-width:720px){.chat-list{height:360px}.msg{max-width:88%}}
 @media(max-width:720px){.stats-grid{grid-template-columns:1fr}}
 @media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:38px}.match-grid,.two-col{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:20px}}
 </style>
@@ -43,7 +52,7 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 <body>
 <header><div class="wrap nav">
   <div class="brand"><svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="fpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7ff3c"/><stop offset="1" stop-color="#55d6ff"/></linearGradient></defs><path d="M24 2 43 9v14c0 12-8 20-19 23C13 43 5 35 5 23V9z" fill="url(#fpg)"/><path d="M24 6.5 39 12v11c0 9.6-6.2 16.2-15 18.8C15.2 39.2 9 32.6 9 23V12z" fill="#0b1220"/><circle cx="24" cy="23.5" r="10.5" fill="#f4f7ff"/><polygon points="24,18.6 28.7,22 26.9,27.5 21.1,27.5 19.3,22" fill="#0b1220"/><g stroke="#0b1220" stroke-width="1.4" stroke-linecap="round"><path d="M24 18.6V13.2M28.7 22l5-1.7M26.9 27.5l3 4.3M21.1 27.5l-3 4.3M19.3 22l-5-1.7"/></g><path d="M31.5 9.5l1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.3z" fill="#b7ff3c"/></svg><div class="brand-text"><span class="brand-name"><span class="b1">FOOT</span><span class="b2">PRONO</span></span><span class="brand-tag">Pronostics foot pour tout le monde</span></div></div>
-  <div class="nav-right"><span class="tag">PRONOSTICS GRATUITS</span><select id="playerSelect" class="player-select" aria-label="Choisir un joueur"></select><button class="secondary" id="newPlayerBtn">Mon pseudo</button></div>
+  <div class="nav-right"><span class="tag online-tag" id="onlineTag" hidden><i class="live-dot green"></i><span id="onlineCount">1</span> en ligne</span><span class="tag">PRONOSTICS GRATUITS</span><select id="playerSelect" class="player-select" aria-label="Choisir un joueur"></select><button class="secondary" id="newPlayerBtn">Mon pseudo</button></div>
 </div></header>
 <main class="wrap">
 <section class="hero">
@@ -57,7 +66,7 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
  <div class="stat"><b id="statRank">—</b><span>POSITION AU CLASSEMENT</span></div>
 </div>
 <nav class="tabs" aria-label="Navigation">
- <button class="tab active" data-tab="matches">Rencontres</button><button class="tab" data-tab="profile">Mon profil</button><button class="tab" data-tab="ranking">Classement</button><button class="tab" data-tab="history">Historique</button><button class="tab" data-tab="stats">⚽ Stats joueurs</button>
+ <button class="tab active" data-tab="matches">Rencontres</button><button class="tab" data-tab="profile">Mon profil</button><button class="tab" data-tab="ranking">Classement</button><button class="tab" data-tab="history">Historique</button><button class="tab" data-tab="stats">⚽ Stats joueurs</button><button class="tab" data-tab="chat">💬 Chat</button>
 </nav>
 <section id="matchesView">
  <div class="section-head"><div><h2>Les rencontres</h2><div class="sub">Fais ton pronostic avant le début de la rencontre, puis consulte tes points.</div></div><span class="tag" id="connectionStatus">CONNEXION EN COURS</span></div>
@@ -78,6 +87,10 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 <section id="historyView" hidden>
  <div class="section-head"><div><h2>Historique</h2><div class="sub">Retrouve les pronostics du joueur actif.</div></div></div>
  <div class="panel" id="historyList"></div>
+</section>
+<section id="chatView" hidden>
+ <div class="section-head"><div><h2>Chat général</h2><div class="sub">Discute foot avec tous les joueurs. Reste respectueux 🙂</div></div></div>
+ <div class="chat-box"><div class="chat-list" id="gchatList"></div><div class="chat-form"><input id="gchatInput" maxlength="300" placeholder="Écris ton message…" autocomplete="off"><button class="primary" id="gchatSend" type="button">Envoyer</button></div></div>
 </section>
 <section id="statsView" hidden>
  <div class="section-head"><div><h2>Stats joueurs</h2><div class="sub">Meilleurs buteurs et passeurs de la saison, mis à jour automatiquement.</div></div><select id="statsComp" class="player-select" aria-label="Choisir un championnat"></select></div>
@@ -113,6 +126,10 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
  <div class="field"><label for="authPass">MOT DE PASSE</label><input id="authPass" type="password" autocomplete="current-password" placeholder="6 caractères minimum"></div>
  <p class="muted" id="authNote" hidden>Note bien ton mot de passe : il ne peut pas encore être récupéré en cas d'oubli.</p>
  <div class="modal-actions"><button class="secondary" id="authCancel">Annuler</button><button class="primary" id="authSubmit">Se connecter</button></div>
+</div></div>
+<div class="backdrop" id="chatModal" role="dialog" aria-modal="true" aria-labelledby="mchatTitle"><div class="modal chat-modal">
+ <div class="chat-head"><div><h3 id="mchatTitle">Chat du match</h3><p id="mchatSub" class="muted"></p></div><button class="secondary" id="mchatClose" type="button" aria-label="Fermer">✕</button></div>
+ <div class="chat-box"><div class="chat-list" id="mchatList"></div><div class="chat-form"><input id="mchatInput" maxlength="300" placeholder="Écris ton message…" autocomplete="off"><button class="primary" id="mchatSend" type="button">Envoyer</button></div></div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -220,8 +237,8 @@ function renderMatches(){
     const status=isFinished(m)?`Résultat : ${m.result_home} – ${m.result_away}`:(m.status==="live"?"En cours":"Début : "+formatDate(m.starts_at));
     const detail=pred?(isFinished(m)?`Ton choix : ${pred.prediction_home} – ${pred.prediction_away} · ${pts} pt${pts>1?"s":""}`:`Ton choix : ${pred.prediction_home} – ${pred.prediction_away} · En attente`):status;
     const card=document.createElement("article"); card.className="match"+(isClassico(m)?" match-classico":"");
-    card.innerHTML=`<div class="match-top"><span style="display:flex;align-items:center;flex-wrap:wrap;gap:6px"><span class="sport-pill">${escapeHtml(m.competition||m.sport)}</span>${isClassico(m)?'<span class="classico">⚡ CLASSICO ⚡</span>':""}</span><span>${escapeHtml(formatDate(m.starts_at))}</span></div><div class="teams"><div class="team">${crestHtml(m.home_crest,initials[0])}<span>${escapeHtml(m.home_team)}</span></div><div class="versus">VS</div><div class="team">${crestHtml(m.away_crest,initials[1])}<span>${escapeHtml(m.away_team)}</span></div></div><div class="match-bottom"><span class="muted">${escapeHtml(detail)}</span><button class="primary" type="button" ${allowed?"":"disabled"}>${pred?"Modifier":"Pronostiquer"}</button></div>`;
-    const btn=card.querySelector("button"); if(allowed)btn.addEventListener("click",()=>openPrediction(m)); else btn.title="Les pronostics sont fermés pour cette rencontre.";
+    card.innerHTML=`<div class="match-top"><span style="display:flex;align-items:center;flex-wrap:wrap;gap:6px"><span class="sport-pill">${escapeHtml(m.competition||m.sport)}</span>${isClassico(m)?'<span class="classico">⚡ CLASSICO ⚡</span>':""}</span><span>${escapeHtml(formatDate(m.starts_at))}</span></div><div class="teams"><div class="team">${crestHtml(m.home_crest,initials[0])}<span>${escapeHtml(m.home_team)}</span></div><div class="versus">VS</div><div class="team">${crestHtml(m.away_crest,initials[1])}<span>${escapeHtml(m.away_team)}</span></div></div><div class="match-bottom"><span class="muted">${escapeHtml(detail)}</span><span class="mb-actions"><button class="secondary chat-btn" type="button" title="Discuter de ce match">💬</button><button class="primary" type="button" ${allowed?"":"disabled"}>${pred?"Modifier":"Pronostiquer"}</button></span></div>`;
+    card.querySelector(".chat-btn").addEventListener("click",()=>openMatchChat(m)); const btn=card.querySelector("button.primary"); if(allowed)btn.addEventListener("click",()=>openPrediction(m)); else btn.title="Les pronostics sont fermés pour cette rencontre.";
     grid.appendChild(card);
   });
 }
@@ -293,7 +310,54 @@ function renderStatsTables(){
   $("topScorers").innerHTML=g.map((r,i)=>statRow(r,i,"goals",r.goals>1?"buts":"but")).join("");
   $("topAssists").innerHTML=a.length?a.map((r,i)=>statRow(r,i,"assists",r.assists>1?"passes":"passe")).join(""):'<p class="muted">Pas encore de passes décisives.</p>';
 }
-function switchTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));["matches","profile","ranking","history","stats"].forEach(v=>$(v+"View").hidden=v!==tab);if(tab==="stats")loadStats();}
+const chatSubs={};
+function fmtTime(v){const d=new Date(v);const sameDay=d.toDateString()===new Date().toDateString();return sameDay?d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):d.toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});}
+function msgHtml(m){const mine=currentUser&&m.player_id===currentUser.id;
+  return `<div class="msg${mine?" mine":""}" data-id="${m.id}"><div class="msg-meta"><b>${escapeHtml(m.nickname||"Joueur")}</b><span>${fmtTime(m.created_at)}</span>${mine?`<button class="msg-del" type="button" title="Supprimer" data-del="${m.id}">✕</button>`:""}</div><div class="msg-body">${escapeHtml(m.body)}</div></div>`;}
+function appendMsg(pre,m){const list=$(pre+"List");if(!list||list.querySelector(`[data-id="${m.id}"]`))return;const empty=list.querySelector(".chat-empty");if(empty)empty.remove();
+  const near=list.scrollHeight-list.scrollTop-list.clientHeight<80;list.insertAdjacentHTML("beforeend",msgHtml(m));if(near)list.scrollTop=list.scrollHeight;}
+async function openRoom(pre,room){
+  const list=$(pre+"List"); list.dataset.room=room; list.innerHTML='<p class="muted chat-empty">Chargement…</p>';
+  $(pre+"Input").placeholder=currentUser?"Écris ton message…":"Connecte-toi pour écrire…";
+  const {data,error}=await db.from("messages").select("id,room,player_id,nickname,body,created_at").eq("room",room).order("created_at",{ascending:false}).limit(60);
+  if(list.dataset.room!==room)return;
+  if(error){console.error(error);list.innerHTML='<p class="muted chat-empty">Chat indisponible pour le moment.</p>';return;}
+  const rows=(data||[]).slice().reverse();
+  list.innerHTML=rows.length?rows.map(msgHtml).join(""):'<p class="muted chat-empty">Aucun message pour l’instant. Lance la discussion !</p>';
+  list.scrollTop=list.scrollHeight;
+  if(chatSubs[pre]){try{db.removeChannel(chatSubs[pre]);}catch(e){} chatSubs[pre]=null;}
+  try{chatSubs[pre]=db.channel("chat-"+pre+"-"+room)
+    .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"room=eq."+room},p=>{if(list.dataset.room===room)appendMsg(pre,p.new);})
+    .on("postgres_changes",{event:"DELETE",schema:"public",table:"messages"},p=>{const el=list.querySelector(`[data-id="${p.old&&p.old.id}"]`);if(el)el.remove();})
+    .subscribe();}catch(e){console.error(e);}
+}
+async function sendMsg(pre){
+  if(!currentUser){openAuth("login");showToast("Connecte-toi pour écrire dans le chat.");return;}
+  if(!player){openPlayerModal("initial");return;}
+  const input=$(pre+"Input"), body=input.value.trim(), room=$(pre+"List").dataset.room;
+  if(!body||!room)return; if(body.length>300){showToast("300 caractères maximum.");return;}
+  const b=$(pre+"Send"); b.disabled=true;
+  try{const {data,error}=await db.from("messages").insert({room,player_id:currentUser.id,body}).select("id,room,player_id,nickname,body,created_at").single();
+    if(error)throw error; input.value=""; appendMsg(pre,data); $(pre+"List").scrollTop=$(pre+"List").scrollHeight;}
+  catch(e){console.error(e);showToast(/trop vite/i.test(e.message||"")?"Doucement ! Attends quelques secondes.":"Message non envoyé. Réessaie.");}
+  finally{b.disabled=false;input.focus();}
+}
+async function deleteMsg(id){const {error}=await db.from("messages").delete().eq("id",id);if(error){showToast("Suppression impossible.");return;}document.querySelectorAll(`.msg[data-id="${id}"]`).forEach(e=>e.remove());}
+function openMatchChat(m){$("mchatTitle").textContent=`💬 ${m.home_team} – ${m.away_team}`;$("mchatSub").textContent=`${m.competition||"Football"} · ${formatDate(m.starts_at)}`;$("chatModal").classList.add("open");openRoom("mchat","m"+m.id);}
+function closeMatchChat(){$("chatModal").classList.remove("open");if(chatSubs.mchat){try{db.removeChannel(chatSubs.mchat);}catch(e){}chatSubs.mchat=null;}}
+let presenceChannel=null;
+function startPresence(){
+  try{
+    if(presenceChannel){db.removeChannel(presenceChannel);presenceChannel=null;}
+    let key=null;try{key=sessionStorage.getItem("fp_presence");}catch(e){}
+    if(!key){key=crypto.randomUUID();try{sessionStorage.setItem("fp_presence",key);}catch(e){}}
+    const k=currentUser?currentUser.id:key;
+    presenceChannel=db.channel("en-ligne",{config:{presence:{key:k}}});
+    const upd=()=>{const n=Object.keys(presenceChannel.presenceState()||{}).length;$("onlineCount").textContent=Math.max(n,1);$("onlineTag").hidden=false;};
+    presenceChannel.on("presence",{event:"sync"},upd).subscribe(async st=>{if(st==="SUBSCRIBED"){await presenceChannel.track({at:Date.now()});upd();}});
+  }catch(e){console.error(e);}
+}
+function switchTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));["matches","profile","ranking","history","stats","chat"].forEach(v=>$(v+"View").hidden=v!==tab);if(tab==="chat")openRoom("gchat","general");if(tab==="stats")loadStats();}
 async function refreshLeaderboard(){const {data,error}=await db.from("leaderboard").select("id,nickname,total_points,total_predictions").order("total_points",{ascending:false}).order("nickname");if(error)throw error;leaderboardData=data||[];renderStats();renderRanking();}
 async function loadData(){
   const [m,p]=await Promise.all([
@@ -360,11 +424,13 @@ async function init(){
     currentUser=session?session.user:null; player=null;
     if(currentUser){const {data,error:profileError}=await db.from("players").select("id,nickname,created_at").eq("id",currentUser.id).maybeSingle();
     if(profileError)throw profileError;player=data||null;}
-    await loadData();setStatus(currentUser?"CONNECTÉ EN LIGNE":"MODE VISITEUR");renderAuthUi();
+    await loadData();setStatus(currentUser?"CONNECTÉ EN LIGNE":"MODE VISITEUR");renderAuthUi();startPresence();
     if(currentUser&&!player)openPlayerModal("initial");
   }catch(e){console.error(e);setStatus("ERREUR DE CONNEXION",true);showToast("Connexion impossible. Vérifie Internet et les réglages Supabase.");$("matchGrid").innerHTML='<div class="empty">Impossible de charger les données. Actualise la page dans quelques instants.</div>';}
 }
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));$("statsComp").addEventListener("change",renderStatsTables);$("statsSearch").addEventListener("input",renderStatsTables);
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));$("statsComp").addEventListener("change",renderStatsTables);
+["gchat","mchat"].forEach(pre=>{$(pre+"Send").addEventListener("click",()=>sendMsg(pre));$(pre+"Input").addEventListener("keydown",e=>{if(e.key==="Enter")sendMsg(pre);});$(pre+"List").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d)deleteMsg(d.dataset.del);});});
+$("mchatClose").addEventListener("click",closeMatchChat);$("chatModal").addEventListener("click",e=>{if(e.target===$("chatModal"))closeMatchChat();});$("statsSearch").addEventListener("input",renderStatsTables);
 $("newPlayerBtn").addEventListener("click",()=>{if(!currentUser)openAuth("login");else openPlayerModal(player?"rename":"initial");});
 document.querySelectorAll(".auth-tab").forEach(t=>t.addEventListener("click",()=>openAuth(t.dataset.mode)));
 $("authSubmit").addEventListener("click",submitAuth);$("authCancel").addEventListener("click",()=>$("authModal").classList.remove("open"));
