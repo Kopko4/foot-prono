@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="stade">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#090d18">
+<meta name="theme-color" content="#05200f">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -84,6 +84,22 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 @media(max-width:720px){.chat-list{height:360px}.msg{max-width:88%}}
 @media(max-width:720px){.stats-grid{grid-template-columns:1fr}}
 @media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:38px}.match-grid,.two-col{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:20px}}
+/* ===== STADE DE NUIT ===== */
+html[data-theme="stade"]{--bg:#05200f;--panel:#0a2c16;--panel2:#0e381d;--line:#1d5732;--text:#f4fff6;--muted:#a9cbb3;--green:#ffd447;--cyan:#ffffff;--purple:#ffd447}
+html[data-theme="stade"] body{background:radial-gradient(ellipse at 50% -10%,#ffffff22,transparent 45%),repeating-linear-gradient(90deg,#0a3318 0 70px,#072a13 70px 140px)}
+html[data-theme="stade"] header{background:rgba(4,24,11,.9);border-color:#ffffff1f}
+html[data-theme="stade"] .primary,html[data-theme="stade"] .tab.active,html[data-theme="stade"] .filter.active,html[data-theme="stade"] .day-chip.active{color:#0a2412}
+html[data-theme="stade"] .match,html[data-theme="stade"] .hero-card,html[data-theme="stade"] .panel,html[data-theme="stade"] .stat{background:linear-gradient(145deg,#0c3219ee,#072512ee);border:1px solid #ffffff26}
+html[data-theme="stade"] .modal{background:#0a2c16}
+html[data-theme="stade"] .match{border-left:3px solid #ffd447}
+html[data-theme="stade"] .sport-pill{color:#fff;background:#ffffff14;border-color:#ffffff40}
+html[data-theme="stade"] .crest{background:#ffffff14;border-color:#ffffff33;color:#ffd447}
+html[data-theme="stade"] .tag{color:#ffd447;border-color:#ffd44766;background:#ffd44712}
+html[data-theme="stade"] .brand-name .b2{background:linear-gradient(90deg,#ffd447,#fff);-webkit-background-clip:text;background-clip:text}
+html[data-theme="stade"] .brand-logo{filter:drop-shadow(0 0 14px #ffd44766) hue-rotate(-40deg) saturate(1.3)}
+
+html[data-theme="stade"] .hero-card .big{color:#ffd447}
+html[data-theme="stade"] .field input,html[data-theme="stade"] .chat-form input,html[data-theme="stade"] .score-control input,html[data-theme="stade"] .stats-search,html[data-theme="stade"] .player-select,html[data-theme="stade"] .auth-tabs,html[data-theme="stade"] .badge,html[data-theme="stade"] .av{background:#06210f;border-color:#1d5732}html[data-theme="stade"] .chat-form{background:#072512}html[data-theme="stade"] .msg{background:#0e381d;border-color:#1d5732}html[data-theme="stade"] .msg.mine{background:#3a3410;border-color:#6b5d1a}
 </style>
 </head>
 <body>
