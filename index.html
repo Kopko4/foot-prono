@@ -33,6 +33,9 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 .match-classico{border-color:#ffd000;box-shadow:0 0 0 1px #ffd00066,0 0 28px #ffb30033}
 @keyframes bolt{to{background-position:-200% 0}}@keyframes flash{0%,86%,100%{filter:brightness(1)}88%{filter:brightness(1.9)}90%{filter:brightness(1)}92%{filter:brightness(1.6)}}
 .field[hidden],#authNote[hidden]{display:none!important}.auth-tabs{display:flex;gap:6px;margin-bottom:14px;background:#0b1220;padding:4px;border-radius:12px}.auth-tab{flex:1;border:0;background:transparent;color:var(--muted);padding:9px;border-radius:9px;font-weight:850}.auth-tab.active{background:var(--green);color:#101727}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat-list{margin-top:10px}.ps-row{display:grid;grid-template-columns:28px 34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #9aa8bf20}.ps-row:last-child{border:0}.ps-rank{color:var(--green);font-weight:950}.ps-crest{width:30px;height:30px;border-radius:8px;background:#f4f7ff;display:grid;place-items:center;overflow:hidden}.ps-crest img{width:24px;height:24px;object-fit:contain}.ps-name{font-weight:850;font-size:14px}.ps-sub{color:var(--muted);font-size:11.5px;margin-top:2px}.ps-val{text-align:right}.ps-val b{display:block;color:var(--green);font-size:20px;line-height:1}.ps-val span{color:var(--muted);font-size:10.5px}.ps-row.first .ps-name{color:#ffe14d}
+.stats-search{width:100%;margin:0 0 14px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:14px}.stats-search:focus{outline:2px solid var(--green);border-color:transparent}
+@media(max-width:720px){.stats-grid{grid-template-columns:1fr}}
 @media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:38px}.match-grid,.two-col{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:20px}}
 </style>
 </head>
@@ -53,7 +56,7 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
  <div class="stat"><b id="statRank">—</b><span>POSITION AU CLASSEMENT</span></div>
 </div>
 <nav class="tabs" aria-label="Navigation">
- <button class="tab active" data-tab="matches">Rencontres</button><button class="tab" data-tab="profile">Mon profil</button><button class="tab" data-tab="ranking">Classement</button><button class="tab" data-tab="history">Historique</button>
+ <button class="tab active" data-tab="matches">Rencontres</button><button class="tab" data-tab="profile">Mon profil</button><button class="tab" data-tab="ranking">Classement</button><button class="tab" data-tab="history">Historique</button><button class="tab" data-tab="stats">⚽ Stats joueurs</button>
 </nav>
 <section id="matchesView">
  <div class="section-head"><div><h2>Les rencontres</h2><div class="sub">Fais ton pronostic avant le début de la rencontre, puis consulte tes points.</div></div><span class="tag" id="connectionStatus">CONNEXION EN COURS</span></div>
@@ -73,6 +76,14 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 <section id="historyView" hidden>
  <div class="section-head"><div><h2>Historique</h2><div class="sub">Retrouve les pronostics du joueur actif.</div></div></div>
  <div class="panel" id="historyList"></div>
+</section>
+<section id="statsView" hidden>
+ <div class="section-head"><div><h2>Stats joueurs</h2><div class="sub">Meilleurs buteurs et passeurs de la saison, mis à jour automatiquement.</div></div><select id="statsComp" class="player-select" aria-label="Choisir un championnat"></select></div>
+ <input id="statsSearch" class="stats-search" type="search" placeholder="🔎 Rechercher un joueur ou une équipe (ex. : Mbappé, PSG…)" autocomplete="off">
+ <div class="stats-grid">
+  <div class="panel"><div class="eyebrow">🥇 Meilleurs buteurs</div><div id="topScorers" class="stat-list"></div></div>
+  <div class="panel"><div class="eyebrow">🎯 Meilleurs passeurs</div><div id="topAssists" class="stat-list"></div></div>
+ </div>
 </section>
 <section class="two-col" style="margin-top:28px">
  <div class="info"><strong>🏆 Des points virtuels</strong><p>Le score exact rapporte 5 points au total. Un bon résultat sans score exact rapporte 3 points.</p></div>
@@ -234,7 +245,37 @@ function renderHistory(){
   });
 }
 function renderAll(){renderAuthUi();renderPlayerSelect();renderMatches();renderStats();renderRanking();renderHistory();}
-function switchTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));["matches","profile","ranking","history"].forEach(v=>$(v+"View").hidden=v!==tab);}
+let playerStatsRows=null;
+async function loadStats(){
+  if(playerStatsRows===null){
+    $("topScorers").innerHTML='<p class="muted">Chargement…</p>';$("topAssists").innerHTML="";
+    const {data,error}=await db.from("player_stats").select("competition_code,competition,player_id,player_name,nationality,team,team_crest,goals,assists,penalties,played");
+    if(error){console.error(error);$("topScorers").innerHTML='<p class="muted">Stats indisponibles pour le moment.</p>';return;}
+    playerStatsRows=data||[];
+    const comps=[...new Map(playerStatsRows.map(r=>[r.competition_code,r.competition])).entries()];
+    const order=["FL1","PL","PD","SA","BL1","CL","PPL","DED","ELC","BSA","EC","WC"];
+    comps.sort((a,b)=>(order.indexOf(a[0])+99)%99-(order.indexOf(b[0])+99)%99);
+    const sel=$("statsComp"); sel.innerHTML=""; comps.forEach(([c,n])=>{const o=document.createElement("option");o.value=c;o.textContent=n;sel.appendChild(o);});
+  }
+  renderStatsTables();
+}
+function statRow(r,i,key,label){
+  const crest=r.team_crest&&/^https:\/\//.test(r.team_crest)?`<img src="${escapeHtml(r.team_crest)}" alt="" loading="lazy">`:"";
+  const extra=key==="goals"&&r.penalties?` · dont ${r.penalties} pén.`:"";
+  return `<div class="ps-row${i===0?" first":""}"><div class="ps-rank">${i+1}</div><div class="ps-crest">${crest}</div><div><div class="ps-name">${escapeHtml(r.player_name)}</div><div class="ps-sub">${escapeHtml(r.team||"")}${r.nationality?" · "+escapeHtml(r.nationality):""}${$("statsSearch").value.trim()?" · "+escapeHtml(r.competition||""):""} · ${Number(r.played)||0} matchs${extra}</div></div><div class="ps-val"><b>${Number(r[key])||0}</b><span>${label}</span></div></div>`;
+}
+function renderStatsTables(){
+  const code=$("statsComp").value, q=normTeam($("statsSearch").value).trim();
+  const rows=(playerStatsRows||[]).filter(r=>q?(normTeam(r.player_name).includes(q)||normTeam(r.team).includes(q)):r.competition_code===code);
+  $("statsComp").disabled=!!q;
+  if(q&&!rows.length){$("topScorers").innerHTML='<p class="muted">Aucun joueur ni équipe trouvé.</p>';$("topAssists").innerHTML="";return;}
+  if(!rows.length){$("topScorers").innerHTML='<p class="muted">Aucune stat disponible pour l’instant. Elles apparaîtront après le prochain passage du robot.</p>';$("topAssists").innerHTML="";return;}
+  const g=rows.slice().sort((a,b)=>b.goals-a.goals||b.assists-a.assists).slice(0,10);
+  const a=rows.filter(r=>r.assists>0).sort((x,y)=>y.assists-x.assists||y.goals-x.goals).slice(0,10);
+  $("topScorers").innerHTML=g.map((r,i)=>statRow(r,i,"goals",r.goals>1?"buts":"but")).join("");
+  $("topAssists").innerHTML=a.length?a.map((r,i)=>statRow(r,i,"assists",r.assists>1?"passes":"passe")).join(""):'<p class="muted">Pas encore de passes décisives.</p>';
+}
+function switchTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));["matches","profile","ranking","history","stats"].forEach(v=>$(v+"View").hidden=v!==tab);if(tab==="stats")loadStats();}
 async function refreshLeaderboard(){const {data,error}=await db.from("leaderboard").select("id,nickname,total_points,total_predictions").order("total_points",{ascending:false}).order("nickname");if(error)throw error;leaderboardData=data||[];renderStats();renderRanking();}
 async function loadData(){
   const [m,p]=await Promise.all([
@@ -305,7 +346,7 @@ async function init(){
     if(currentUser&&!player)openPlayerModal("initial");
   }catch(e){console.error(e);setStatus("ERREUR DE CONNEXION",true);showToast("Connexion impossible. Vérifie Internet et les réglages Supabase.");$("matchGrid").innerHTML='<div class="empty">Impossible de charger les données. Actualise la page dans quelques instants.</div>';}
 }
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));$("statsComp").addEventListener("change",renderStatsTables);$("statsSearch").addEventListener("input",renderStatsTables);
 $("newPlayerBtn").addEventListener("click",()=>{if(!currentUser)openAuth("login");else openPlayerModal(player?"rename":"initial");});
 document.querySelectorAll(".auth-tab").forEach(t=>t.addEventListener("click",()=>openAuth(t.dataset.mode)));
 $("authSubmit").addEventListener("click",submitAuth);$("authCancel").addEventListener("click",()=>$("authModal").classList.remove("open"));
