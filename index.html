@@ -35,6 +35,7 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 .field[hidden],#authNote[hidden]{display:none!important}.auth-tabs{display:flex;gap:6px;margin-bottom:14px;background:#0b1220;padding:4px;border-radius:12px}.auth-tab{flex:1;border:0;background:transparent;color:var(--muted);padding:9px;border-radius:9px;font-weight:850}.auth-tab.active{background:var(--green);color:#101727}
 .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat-list{margin-top:10px}.ps-row{display:grid;grid-template-columns:28px 34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #9aa8bf20}.ps-row:last-child{border:0}.ps-rank{color:var(--green);font-weight:950}.ps-crest{width:30px;height:30px;border-radius:8px;background:#f4f7ff;display:grid;place-items:center;overflow:hidden}.ps-crest img{width:24px;height:24px;object-fit:contain}.ps-name{font-weight:850;font-size:14px}.ps-sub{color:var(--muted);font-size:11.5px;margin-top:2px}.ps-val{text-align:right}.ps-val b{display:block;color:var(--green);font-size:20px;line-height:1}.ps-val span{color:var(--muted);font-size:10.5px}.ps-row.first .ps-name{color:#ffe14d}
 .stats-search{width:100%;margin:0 0 14px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:14px}.stats-search:focus{outline:2px solid var(--green);border-color:transparent}
+.day-bar{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:6px;scrollbar-width:thin}.day-chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:104px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text)}.day-chip .day-name{font-weight:900;font-size:13.5px}.day-chip .day-count{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}.day-chip.active{background:var(--green);border-color:var(--green);color:#101727;box-shadow:0 0 18px #b7ff3c44}.day-chip.active .day-count{color:#1f2b12}.live-dot{width:7px;height:7px;border-radius:50%;background:#ff4d4d;display:inline-block;animation:flash 1.2s infinite}
 @media(max-width:720px){.stats-grid{grid-template-columns:1fr}}
 @media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:38px}.match-grid,.two-col{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:20px}}
 </style>
@@ -60,6 +61,7 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 </nav>
 <section id="matchesView">
  <div class="section-head"><div><h2>Les rencontres</h2><div class="sub">Fais ton pronostic avant le début de la rencontre, puis consulte tes points.</div></div><span class="tag" id="connectionStatus">CONNEXION EN COURS</span></div>
+ <div class="day-bar" id="dayBar" role="tablist" aria-label="Choisir un jour"></div>
  <div class="match-grid" id="matchGrid"></div>
 </section>
 <section id="profileView" hidden>
@@ -190,12 +192,28 @@ function crestHtml(url, fallback){
   if(typeof url==="string" && /^https:\/\//.test(url)) return `<div class="crest has-img"><img src="${escapeHtml(url)}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.parentNode.textContent='${escapeHtml(fallback).replace(/'/g,"")}'"></div>`;
   return `<div class="crest">${escapeHtml(fallback)}</div>`;
 }
+let activeDay=null;
+function dayKey(v){const d=new Date(v);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+function dayLabel(k,today){const [y,mo,da]=k.split("-").map(Number);const d=new Date(y,mo-1,da);const t=new Date(today+"T00:00:00");const diff=Math.round((d-t)/864e5);
+  if(diff===0)return "Aujourd'hui"; if(diff===1)return "Demain"; if(diff===-1)return "Hier";
+  const s=d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"}); return s.charAt(0).toUpperCase()+s.slice(1);}
 function renderMatches(){
   const grid=$("matchGrid"); const now=Date.now(), recent=now-2*24*3600*1000;
   const shown=m=>{const t=new Date(m.starts_at).getTime(); if(m.status==="live")return t>=now-6*3600*1000; if(isFinished(m))return t>=recent; return t>=now-3*3600*1000;};
   const rank=m=>m.status==="live"?0:(isFinished(m)?2:1);
   const visible=matches.filter(m=>(activeSport==="Tous"||m.sport===activeSport)&&shown(m)).sort((a,b)=>rank(a)-rank(b)||(rank(a)===2?new Date(b.starts_at)-new Date(a.starts_at):new Date(a.starts_at)-new Date(b.starts_at))); grid.innerHTML="";
+  const bar=$("dayBar"); bar.innerHTML="";
   if(!visible.length){grid.innerHTML='<div class="empty">Aucune rencontre publiée pour le moment. Les rencontres apparaîtront ici dès qu’elles seront ajoutées au site.</div>';return;}
+  const keys=[...new Set(visible.map(m=>dayKey(m.starts_at)))].sort();
+  const today=dayKey(new Date());
+  if(!keys.includes(activeDay)) activeDay=keys.includes(today)?today:(keys.find(k=>k>today)||keys[keys.length-1]);
+  keys.forEach(k=>{const n=visible.filter(m=>dayKey(m.starts_at)===k).length, live=visible.some(m=>m.status==="live"&&dayKey(m.starts_at)===k);
+    const b=document.createElement("button"); b.type="button"; b.className="day-chip"+(k===activeDay?" active":""); b.setAttribute("role","tab");
+    b.innerHTML=`<span class="day-name">${escapeHtml(dayLabel(k,today))}</span><span class="day-count">${live?'<i class="live-dot"></i>':""}${n} match${n>1?"s":""}</span>`;
+    b.addEventListener("click",()=>{activeDay=k;renderMatches();}); bar.appendChild(b);});
+  const act=bar.querySelector(".active"); if(act) act.scrollIntoView({block:"nearest",inline:"center"});
+  const dayMatches=visible.filter(m=>dayKey(m.starts_at)===activeDay).sort((a,b)=>(a.status==="live"?0:1)-(b.status==="live"?0:1)||new Date(a.starts_at)-new Date(b.starts_at));
+  visible.length=0; visible.push(...dayMatches);
   visible.forEach(m=>{
     const pred=predictionFor(m.id), pts=pred?pointsFor(pred,m):null, allowed=canPredict(m);
     const initials=[String(m.home_team||"?").slice(0,2).toUpperCase(),String(m.away_team||"?").slice(0,2).toUpperCase()];
