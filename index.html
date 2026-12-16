@@ -2,7 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FOOT PRONO">
 <meta name="description" content="FOOT PRONO — pronostics foot gratuits pour le plaisir.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fpg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23b7ff3c%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2355d6ff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M24%202%2043%209v14c0%2012-8%2020-19%2023C13%2043%205%2035%205%2023V9z%22%20fill%3D%22url%28%23fpg%29%22/%3E%3Cpath%20d%3D%22M24%206.5%2039%2012v11c0%209.6-6.2%2016.2-15%2018.8C15.2%2039.2%209%2032.6%209%2023V12z%22%20fill%3D%22%230b1220%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2223.5%22%20r%3D%2210.5%22%20fill%3D%22%23f4f7ff%22/%3E%3Cpolygon%20points%3D%2224%2C18.6%2028.7%2C22%2026.9%2C27.5%2021.1%2C27.5%2019.3%2C22%22%20fill%3D%22%230b1220%22/%3E%3Cg%20stroke%3D%22%230b1220%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M24%2018.6V13.2M28.7%2022l5-1.7M26.9%2027.5l3%204.3M21.1%2027.5l-3%204.3M19.3%2022l-5-1.7%22/%3E%3C/g%3E%3Cpath%20d%3D%22M31.5%209.5l1.1%202.2%202.4.3-1.7%201.7.4%202.4-2.2-1.1-2.2%201.1.4-2.4-1.7-1.7%202.4-.3z%22%20fill%3D%22%23b7ff3c%22/%3E%3C/svg%3E">
 <title>FOOT PRONO — Jeu de pronostics foot</title>
@@ -12,7 +19,7 @@
 button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
 header{border-bottom:1px solid rgba(154,168,191,.16);background:rgba(9,13,24,.88);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
 .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:10px 0}
-.brand{display:flex;align-items:center;gap:12px}.brand-logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 0 14px #b7ff3c55)}.brand-text{display:flex;flex-direction:column;line-height:1}.brand-name{font-size:21px;font-weight:950;letter-spacing:.04em;font-style:italic}.brand-name .b1{color:var(--text)}.brand-name .b2{background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:5px}.brand-tag{margin-top:5px;font-size:9.5px;font-weight:800;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;cursor:pointer}.brand:hover .brand-logo{transform:scale(1.06)}.brand-logo{transition:transform .2s}.brand-logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 0 14px #b7ff3c55)}.brand-text{display:flex;flex-direction:column;line-height:1}.brand-name{font-size:21px;font-weight:950;letter-spacing:.04em;font-style:italic}.brand-name .b1{color:var(--text)}.brand-name .b2{background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:5px}.brand-tag{margin-top:5px;font-size:9.5px;font-weight:800;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
 .nav-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.tag{color:var(--green);border:1px solid #b7ff3c59;background:#b7ff3c12;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800}
 .player-select{max-width:180px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}
 .hero{padding:55px 0 28px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:center}.eyebrow{color:var(--green);text-transform:uppercase;font-size:12px;font-weight:900;letter-spacing:.16em}
@@ -70,6 +77,9 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 .badge{background:#0b1220;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;gap:3px;opacity:.5}.badge.ok{opacity:1;border-color:#f5c40077;background:linear-gradient(160deg,#2a2208,#0b1220 70%)}
 .badge-ico{font-size:26px}.badge b{font-size:12.5px}.badge span:last-child{font-size:10.5px;color:var(--muted)}
 .msg-meta .who .nm{font-size:12px}
+.install-btn{border:1px solid #55d6ff66;background:#55d6ff14;color:#55d6ff;padding:8px 12px;border-radius:999px;font-size:12.5px;font-weight:900}
+.ios-steps{color:var(--text);line-height:1.9;padding-left:20px;font-size:14px}.ios-ico{font-size:15px}
+@media(display-mode:standalone){header{padding-top:env(safe-area-inset-top)}}
 @media(max-width:720px){.shop-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.profile-ident{gap:10px}}
 @media(max-width:720px){.chat-list{height:360px}.msg{max-width:88%}}
 @media(max-width:720px){.stats-grid{grid-template-columns:1fr}}
@@ -78,8 +88,8 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 </head>
 <body>
 <header><div class="wrap nav">
-  <div class="brand"><svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="fpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7ff3c"/><stop offset="1" stop-color="#55d6ff"/></linearGradient></defs><path d="M24 2 43 9v14c0 12-8 20-19 23C13 43 5 35 5 23V9z" fill="url(#fpg)"/><path d="M24 6.5 39 12v11c0 9.6-6.2 16.2-15 18.8C15.2 39.2 9 32.6 9 23V12z" fill="#0b1220"/><circle cx="24" cy="23.5" r="10.5" fill="#f4f7ff"/><polygon points="24,18.6 28.7,22 26.9,27.5 21.1,27.5 19.3,22" fill="#0b1220"/><g stroke="#0b1220" stroke-width="1.4" stroke-linecap="round"><path d="M24 18.6V13.2M28.7 22l5-1.7M26.9 27.5l3 4.3M21.1 27.5l-3 4.3M19.3 22l-5-1.7"/></g><path d="M31.5 9.5l1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.3z" fill="#b7ff3c"/></svg><div class="brand-text"><span class="brand-name"><span class="b1">FOOT</span><span class="b2">PRONO</span></span><span class="brand-tag">Pronostics foot pour tout le monde</span></div></div>
-  <div class="nav-right"><span class="tag online-tag" id="onlineTag" hidden><i class="live-dot green"></i><span id="onlineCount">1</span> en ligne</span><span class="tag">PRONOSTICS GRATUITS</span><button class="coins-pill" id="coinsPill" type="button" hidden title="Ouvrir la boutique">🪙 <span id="coinsVal">0</span></button><select id="playerSelect" class="player-select" aria-label="Choisir un joueur"></select><button class="secondary" id="newPlayerBtn">Mon pseudo</button></div>
+  <a class="brand" id="brandHome" href="#" title="Retour à l’accueil" aria-label="FOOT PRONO, retour à l’accueil"><svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="fpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7ff3c"/><stop offset="1" stop-color="#55d6ff"/></linearGradient></defs><path d="M24 2 43 9v14c0 12-8 20-19 23C13 43 5 35 5 23V9z" fill="url(#fpg)"/><path d="M24 6.5 39 12v11c0 9.6-6.2 16.2-15 18.8C15.2 39.2 9 32.6 9 23V12z" fill="#0b1220"/><circle cx="24" cy="23.5" r="10.5" fill="#f4f7ff"/><polygon points="24,18.6 28.7,22 26.9,27.5 21.1,27.5 19.3,22" fill="#0b1220"/><g stroke="#0b1220" stroke-width="1.4" stroke-linecap="round"><path d="M24 18.6V13.2M28.7 22l5-1.7M26.9 27.5l3 4.3M21.1 27.5l-3 4.3M19.3 22l-5-1.7"/></g><path d="M31.5 9.5l1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.3z" fill="#b7ff3c"/></svg><div class="brand-text"><span class="brand-name"><span class="b1">FOOT</span><span class="b2">PRONO</span></span><span class="brand-tag">Pronostics foot pour tout le monde</span></div></a>
+  <div class="nav-right"><span class="tag online-tag" id="onlineTag" hidden><i class="live-dot green"></i><span id="onlineCount">1</span> en ligne</span><span class="tag">PRONOSTICS GRATUITS</span><button class="install-btn" id="installBtn" type="button" hidden>📲 Installer l’app</button><button class="coins-pill" id="coinsPill" type="button" hidden title="Ouvrir la boutique">🪙 <span id="coinsVal">0</span></button><select id="playerSelect" class="player-select" aria-label="Choisir un joueur"></select><button class="secondary" id="newPlayerBtn">Mon pseudo</button></div>
 </div></header>
 <main class="wrap">
 <section class="hero">
@@ -166,6 +176,13 @@ footer{border-top:1px solid #9aa8bf24;margin-top:35px;padding:22px 0 30px;color:
 <div class="backdrop" id="chatModal" role="dialog" aria-modal="true" aria-labelledby="mchatTitle"><div class="modal chat-modal">
  <div class="chat-head"><div><h3 id="mchatTitle">Chat du match</h3><p id="mchatSub" class="muted"></p></div><button class="secondary" id="mchatClose" type="button" aria-label="Fermer">✕</button></div>
  <div class="chat-box"><div class="chat-list" id="mchatList"></div><div class="chat-form"><input id="mchatInput" maxlength="300" placeholder="Écris ton message…" autocomplete="off"><button class="primary" id="mchatSend" type="button">Envoyer</button></div></div>
+</div></div>
+<div class="backdrop" id="iosModal" role="dialog" aria-modal="true" aria-labelledby="iosTitle"><div class="modal">
+ <h3 id="iosTitle">📲 Installer FOOT PRONO</h3>
+ <p>Sur iPhone, l’installation se fait depuis <b>Safari</b> :</p>
+ <ol class="ios-steps"><li>Appuie sur le bouton <b>Partager</b> <span class="ios-ico">⬆️</span> en bas de l’écran.</li><li>Choisis <b>« Sur l’écran d’accueil »</b>.</li><li>Appuie sur <b>Ajouter</b>.</li></ol>
+ <p class="muted">L’icône FOOT PRONO apparaîtra sur ton écran d’accueil, comme une vraie appli.</p>
+ <div class="modal-actions"><button class="primary" id="iosClose" type="button">Compris</button></div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -572,7 +589,8 @@ $("mchatClose").addEventListener("click",closeMatchChat);
 $("shopCats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;shopCat=b.dataset.cat;$("shopSearch").value="";document.querySelectorAll("#shopCats .filter").forEach(x=>x.classList.toggle("active",x===b));$("shopSearch").placeholder=shopCat==="flag"?"🔎 Rechercher un pays (ex. : Algérie)":"🔎 Rechercher un maillot (ex. : Brésil)";renderShop();});
 $("shopSearch").addEventListener("input",renderShop);
 $("shopGrid").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;if(t.dataset.buy)buySkin(t.dataset.buy);else if(t.dataset.equip)equipSkin(t.dataset.equip);else if(t.dataset.unequip)unequip(t.dataset.unequip);else if(t.hasAttribute("data-login"))openAuth("signup");});
-$("coinsPill").addEventListener("click",()=>switchTab("shop"));$("chatModal").addEventListener("click",e=>{if(e.target===$("chatModal"))closeMatchChat();});$("statsSearch").addEventListener("input",renderStatsTables);
+$("coinsPill").addEventListener("click",()=>switchTab("shop"));
+$("brandHome").addEventListener("click",e=>{e.preventDefault();document.querySelectorAll(".backdrop.open").forEach(b=>b.classList.remove("open"));switchTab("matches");activeDay=null;renderMatches();window.scrollTo({top:0,behavior:"smooth"});});$("chatModal").addEventListener("click",e=>{if(e.target===$("chatModal"))closeMatchChat();});$("statsSearch").addEventListener("input",renderStatsTables);
 $("newPlayerBtn").addEventListener("click",()=>{if(!currentUser)openAuth("login");else openPlayerModal(player?"rename":"initial");});
 document.querySelectorAll(".auth-tab").forEach(t=>t.addEventListener("click",()=>openAuth(t.dataset.mode)));
 $("authSubmit").addEventListener("click",submitAuth);$("authCancel").addEventListener("click",()=>$("authModal").classList.remove("open"));
@@ -585,6 +603,20 @@ $("playerSave").addEventListener("click",savePlayer);$("playerCancel").addEventL
 $("predictionSave").addEventListener("click",savePrediction);$("predictionCancel").addEventListener("click",()=>$("predictionModal").classList.remove("open"));
 $("predictionModal").addEventListener("click",e=>{if(e.target===$("predictionModal"))$("predictionModal").classList.remove("open");});
 $("playerModal").addEventListener("click",e=>{if(e.target===$("playerModal")&&player)$("playerModal").classList.remove("open");});
+// ---------- Application installable (PWA) ----------
+let installEvt=null;
+const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("SW",e)));}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;if(!isStandalone())$("installBtn").hidden=false;});
+window.addEventListener("appinstalled",()=>{$("installBtn").hidden=true;installEvt=null;showToast("FOOT PRONO est installé ! 🎉");});
+if(!isStandalone()&&isIOS())$("installBtn").hidden=false;
+$("installBtn").addEventListener("click",async()=>{
+  if(installEvt){installEvt.prompt();const r=await installEvt.userChoice;installEvt=null;if(r.outcome==="accepted")$("installBtn").hidden=true;}
+  else if(isIOS())$("iosModal").classList.add("open");
+  else showToast("Ouvre le menu de ton navigateur, puis « Installer l’application ».");
+});
+$("iosClose").addEventListener("click",()=>$("iosModal").classList.remove("open"));
 init();
 </script>
 </body>
